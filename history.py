@@ -33,3 +33,7 @@ class PredictionHistory:
             return {"min": 0.0, "max": 0.0}
         prices = [item["price"] for item in self._items]
         return {"min": min(prices), "max": max(prices)}
+
+    def count(self) -> int:
+        """Return the number of stored prediction records."""
+        return len(self._items)
