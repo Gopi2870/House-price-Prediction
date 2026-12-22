@@ -7,6 +7,7 @@ from pricing import (
     compute_price_per_sqft,
     estimate_price_range,
     format_price_text,
+    midpoint_price,
 )
 
 
@@ -41,6 +42,9 @@ class TestPricing(unittest.TestCase):
     def test_apply_price_adjustment(self):
         self.assertEqual(apply_price_adjustment(1000.0, -0.10), 900.0)
         self.assertEqual(apply_price_adjustment(1000.0, 0.05), 1050.0)
+
+    def test_midpoint_price(self):
+        self.assertEqual(midpoint_price(900.0, 1100.0), 1000.0)
 
 
 if __name__ == "__main__":

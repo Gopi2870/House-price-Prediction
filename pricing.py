@@ -36,3 +36,8 @@ def apply_price_adjustment(price: float, adjustment_pct: float) -> float:
     if adjustment_pct <= -1.0:
         raise ValueError("adjustment_pct must be greater than -1.0.")
     return round(float(price) * (1.0 + float(adjustment_pct)), 2)
+
+
+def midpoint_price(low: float, high: float) -> float:
+    """Return the midpoint between low and high price bounds."""
+    return round((float(low) + float(high)) / 2.0, 2)
