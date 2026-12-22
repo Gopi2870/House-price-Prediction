@@ -62,3 +62,8 @@ def filter_presets_by_min_quality(min_qual: int) -> List[Dict[str, Any]]:
         for item in PRESETS
         if item["features"]["OverallQual"] >= int(min_qual)
     ]
+
+
+def list_preset_ids() -> List[str]:
+    """Return the list of available preset IDs."""
+    return [item["id"] for item in PRESETS]
