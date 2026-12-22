@@ -1,7 +1,7 @@
 import unittest
 
 from validation import ValidationError
-from what_if import simulate_feature_change
+from what_if import simulate_feature_change, simulate_scenarios
 
 
 class TestWhatIf(unittest.TestCase):
@@ -23,6 +23,12 @@ class TestWhatIf(unittest.TestCase):
     def test_simulate_feature_change_out_of_range_raises(self):
         with self.assertRaises(ValidationError):
             simulate_feature_change(self.base, "OverallQual", 10)
+
+    def test_simulate_scenarios_applies_each_independently(self):
+        results = simulate_scenarios(self.base, [("GrLivArea", 100), ("GarageCars", 1)])
+        self.assertEqual(len(results), 2)
+        self.assertEqual(results[0]["GrLivArea"], 1900.0)
+        self.assertEqual(results[1]["GarageCars"], 3.0)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """What-if simulation helpers for house feature adjustments."""
 
-from typing import Any, Dict
+from typing import Any, Dict, List, Tuple
 
 from validation import ValidationError, parse_house_features
 
@@ -18,3 +18,10 @@ def simulate_feature_change(
     updated[field] = float(updated[field]) + float(delta)
     parse_house_features(updated)
     return updated
+
+
+def simulate_scenarios(
+    base_features: Dict[str, Any], scenarios: List[Tuple[str, float]]
+) -> List[Dict[str, Any]]:
+    """Apply a list of (field, delta) adjustments independently to base_features."""
+    return [simulate_feature_change(base_features, field, delta) for field, delta in scenarios]
