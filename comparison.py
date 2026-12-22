@@ -58,3 +58,12 @@ def top_n_houses(
     if n <= 0:
         raise ValueError("n must be positive.")
     return rank_houses_by_price(items, prices, descending=True)[: int(n)]
+
+
+def bottom_n_houses(
+    items: List[Dict[str, Any]], prices: List[float], n: int = 3
+) -> List[Dict[str, Any]]:
+    """Return the bottom `n` lowest-priced houses."""
+    if n <= 0:
+        raise ValueError("n must be positive.")
+    return rank_houses_by_price(items, prices, descending=False)[: int(n)]
