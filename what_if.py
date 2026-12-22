@@ -25,3 +25,14 @@ def simulate_scenarios(
 ) -> List[Dict[str, Any]]:
     """Apply a list of (field, delta) adjustments independently to base_features."""
     return [simulate_feature_change(base_features, field, delta) for field, delta in scenarios]
+
+
+def reset_field(
+    features: Dict[str, Any], reference_features: Dict[str, Any], field: str
+) -> Dict[str, Any]:
+    """Return a copy of `features` with `field` restored from `reference_features`."""
+    if field not in reference_features:
+        raise ValidationError(f"Unknown or missing field: {field}")
+    updated = dict(features)
+    updated[field] = reference_features[field]
+    return updated

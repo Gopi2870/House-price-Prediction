@@ -1,7 +1,7 @@
 import unittest
 
 from validation import ValidationError
-from what_if import simulate_feature_change, simulate_scenarios
+from what_if import reset_field, simulate_feature_change, simulate_scenarios
 
 
 class TestWhatIf(unittest.TestCase):
@@ -29,6 +29,11 @@ class TestWhatIf(unittest.TestCase):
         self.assertEqual(len(results), 2)
         self.assertEqual(results[0]["GrLivArea"], 1900.0)
         self.assertEqual(results[1]["GarageCars"], 3.0)
+
+    def test_reset_field_restores_reference_value(self):
+        modified = simulate_feature_change(self.base, "GrLivArea", 200)
+        restored = reset_field(modified, self.base, "GrLivArea")
+        self.assertEqual(restored["GrLivArea"], 1800)
 
 
 if __name__ == "__main__":
