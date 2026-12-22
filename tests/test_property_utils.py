@@ -1,6 +1,10 @@
 import unittest
 
-from property_utils import classify_era, compute_property_age
+from property_utils import (
+    classify_era,
+    compute_garage_to_living_ratio,
+    compute_property_age,
+)
 
 
 class TestPropertyUtils(unittest.TestCase):
@@ -13,6 +17,11 @@ class TestPropertyUtils(unittest.TestCase):
         self.assertEqual(classify_era(1965), "Mid-Century")
         self.assertEqual(classify_era(1995), "Modern Classic")
         self.assertEqual(classify_era(2020), "Contemporary")
+
+    def test_compute_garage_to_living_ratio(self):
+        self.assertEqual(compute_garage_to_living_ratio(500.0, 2000.0), 0.25)
+        with self.assertRaises(ValueError):
+            compute_garage_to_living_ratio(500.0, 0.0)
 
 
 if __name__ == "__main__":

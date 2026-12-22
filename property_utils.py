@@ -16,3 +16,10 @@ def classify_era(year_built: int) -> str:
     if year < 2005:
         return "Modern Classic"
     return "Contemporary"
+
+
+def compute_garage_to_living_ratio(garage_area: float, living_area: float) -> float:
+    """Return garage area as a fraction of living area."""
+    if living_area <= 0:
+        raise ValueError("living_area must be positive.")
+    return round(float(garage_area) / float(living_area), 4)
