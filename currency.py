@@ -43,3 +43,8 @@ def get_exchange_rate(currency: str) -> float:
     if code not in EXCHANGE_RATES:
         raise ValueError(f"Unsupported currency: {currency}")
     return EXCHANGE_RATES[code]
+
+
+def convert_price_list(amounts_usd: List[float], currency: str = "USD") -> List[float]:
+    """Convert a list of USD amounts into the requested currency."""
+    return [convert_price(amount, currency) for amount in amounts_usd]
