@@ -130,4 +130,19 @@ Ran 39 tests in 0.008s — OK
 | 77 | Top N houses (`top_n_houses`) | `feat/batch-08-comparison-top-n` | `881b631` | https://github.com/Gopi2870/House-price-Prediction/pull/77 | `89/89` passed |
 | 78 | Metrics error rate (`RequestMetrics.error_rate`) | `feat/batch-08-metrics-error-rate` | `2d21291` | https://github.com/Gopi2870/House-price-Prediction/pull/78 | `89/89` passed |
 | 79 | API endpoint count (`count_endpoints`) | `feat/batch-08-api-catalog-count` | `1fd1879` | https://github.com/Gopi2870/House-price-Prediction/pull/79 | `90/90` passed |
-| 80 | Batch 08 progress report | `docs/batch-08-progress-report` | — | https://github.com/Gopi2870/House-price-Prediction/pull/80 | `90/90` passed |
+| 80 | Batch 08 progress report | `docs/batch-08-progress-report` | `89eea37` | https://github.com/Gopi2870/House-price-Prediction/pull/80 | `90/90` passed |
+
+## Batch 09 Pull Requests (10 / 10)
+
+| # | Feature | Branch | Commit | PR URL | Test Result |
+|---|---------|--------|--------|--------|-------------|
+| 81 | Living-to-total ratio (`compute_living_to_total_ratio`) | `feat/batch-09-livable-ratio` | `f1a5b4a` | https://github.com/Gopi2870/House-price-Prediction/pull/81 | `91/91` passed |
+| 82 | Luxury property check (`is_luxury_property`) | `feat/batch-09-property-luxury-check` | `e0ddf41` | https://github.com/Gopi2870/House-price-Prediction/pull/82 | `92/92` passed |
+| 83 | Currency support check (`is_supported_currency`) | `feat/batch-09-currency-is-supported` | `bfd72ae` | https://github.com/Gopi2870/House-price-Prediction/pull/83 | `93/93` passed |
+| 84 | History max-price filter (`filter_below_price`) | `feat/batch-09-history-below-price` | `2f50aa7` | https://github.com/Gopi2870/House-price-Prediction/pull/84 | `93/93` passed |
+| 85 | Loan-to-value ratio (`compute_ltv_ratio`) | `feat/batch-09-affordability-ltv` | `6d77a69` | https://github.com/Gopi2870/House-price-Prediction/pull/85 | `94/94` passed |
+| 86 | Percentage difference (`percentage_difference`) | `feat/batch-09-pricing-pct-diff` | `ac0b0f2` | https://github.com/Gopi2870/House-price-Prediction/pull/86 | `95/95` passed |
+| 87 | Bottom N houses (`bottom_n_houses`) | `feat/batch-09-comparison-bottom-n` | `4961790` | https://github.com/Gopi2870/House-price-Prediction/pull/87 | `96/96` passed |
+| 88 | Feature bounds lookup (`get_feature_bounds`) | `feat/batch-09-validation-bounds` | `53c0aa0` | https://github.com/Gopi2870/House-price-Prediction/pull/88 | `97/97` passed |
+| 89 | Preset names list (`get_preset_names`) | `feat/batch-09-presets-summary` | `a775f8c` | https://github.com/Gopi2870/House-price-Prediction/pull/89 | `98/98` passed |
+| 90 | Batch 09 progress report | `docs/batch-09-progress-report` | — | https://github.com/Gopi2870/House-price-Prediction/pull/90 | `98/98` passed |
