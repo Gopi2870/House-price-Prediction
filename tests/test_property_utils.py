@@ -6,6 +6,7 @@ from property_utils import (
     classify_living_area,
     compute_basement_to_living_ratio,
     compute_garage_to_living_ratio,
+    compute_living_to_total_ratio,
     compute_property_age,
     compute_total_area,
     describe_quality,
@@ -80,6 +81,9 @@ class TestPropertyUtils(unittest.TestCase):
     def test_has_garage(self):
         self.assertTrue(has_garage(2, 500))
         self.assertFalse(has_garage(0, 0))
+
+    def test_compute_living_to_total_ratio(self):
+        self.assertEqual(compute_living_to_total_ratio(2000, 1000, 1000), 0.5)
 
 
 if __name__ == "__main__":

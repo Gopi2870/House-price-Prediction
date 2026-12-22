@@ -95,3 +95,13 @@ def is_modern_build(year_built: int, cutoff: int = 2000) -> bool:
 def has_garage(garage_cars: int, garage_area: float) -> bool:
     """Return True if the property has a garage with capacity or area."""
     return int(garage_cars) > 0 and float(garage_area) > 0.0
+
+
+def compute_living_to_total_ratio(
+    gr_liv_area: float, total_bsmt_sf: float, garage_area: float
+) -> float:
+    """Return above-grade living area as a fraction of total area."""
+    total = compute_total_area(gr_liv_area, total_bsmt_sf, garage_area)
+    if total <= 0:
+        raise ValueError("Total area must be positive.")
+    return round(float(gr_liv_area) / total, 4)
