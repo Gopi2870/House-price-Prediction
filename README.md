@@ -41,3 +41,23 @@ An interactive **3D House Price Prediction** web application built with **Flask*
 
 4. **Open in your browser**:
    Navigate to `http://127.0.0.1:5000`.
+
+## 📡 API Endpoints
+
+- `GET /health` — Service health check
+- `GET /api/endpoints` — List available API endpoints
+- `GET /api/model-info` — Model type and feature schema
+- `GET /api/model-importance` — Sorted feature coefficients
+- `GET /api/presets` & `GET /api/presets/<preset_id>` — House presets
+- `GET /api/currencies` — Supported currency codes
+- `GET /api/metrics` & `GET /api/history` — In-memory metrics and history
+- `POST /api/predict` & `POST /api/predict/batch` — Single and batch predictions
+- `POST /api/compare` — Compare multiple house prices
+- `POST /api/export/csv` — Export predictions as CSV
+- `POST /api/affordability` — Monthly mortgage estimator
+
+## 🧪 Running Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
