@@ -24,5 +24,20 @@ Repository: https://github.com/Gopi2870/House-price-Prediction
 ## Latest Test Run
 ```text
 python -m unittest discover -s tests -v
-Ran 23 tests in 0.004s — OK
+Ran 39 tests in 0.008s — OK
 ```
+
+## Batch 02 Pull Requests (10 / 10)
+
+| # | Feature | Branch | Commit | PR URL | Test Result |
+|---|---------|--------|--------|--------|-------------|
+| 11 | Feature importance & `/api/model-importance` | `feat/batch-02-feature-importance` | `0f939ff` | https://github.com/Gopi2870/House-price-Prediction/pull/11 | `25/25` passed |
+| 12 | Price range estimator (`estimate_price_range`) | `feat/batch-02-price-range-estimator` | `36e8fec` | https://github.com/Gopi2870/House-price-Prediction/pull/12 | `27/27` passed |
+| 13 | Request metrics & `GET /api/metrics` | `feat/batch-02-request-metrics` | `1ec674b` | https://github.com/Gopi2870/House-price-Prediction/pull/13 | `29/29` passed |
+| 14 | Input sanitization (`sanitize_house_payload`) | `feat/batch-02-input-sanitization` | `744319f` | https://github.com/Gopi2870/House-price-Prediction/pull/14 | `30/30` passed |
+| 15 | Mortgage affordability & `POST /api/affordability` | `feat/batch-02-affordability-calculator` | `87ca8cd` | https://github.com/Gopi2870/House-price-Prediction/pull/15 | `33/33` passed |
+| 16 | What-if simulator (`simulate_feature_change`) | `feat/batch-02-what-if-simulator` | `0e39030` | https://github.com/Gopi2870/House-price-Prediction/pull/16 | `35/35` passed |
+| 17 | Preset lookup & `GET /api/presets/<id>` | `feat/batch-02-preset-lookup` | `74c99c2` | https://github.com/Gopi2870/House-price-Prediction/pull/17 | `36/36` passed |
+| 18 | CSV import parser (`parse_csv_houses`) | `feat/batch-02-csv-import-parser` | `ca9dd6f` | https://github.com/Gopi2870/House-price-Prediction/pull/18 | `37/37` passed |
+| 19 | Environment configuration (`AppConfig`) | `feat/batch-02-app-config` | `ba100a0` | https://github.com/Gopi2870/House-price-Prediction/pull/19 | `39/39` passed |
+| 20 | Batch 02 progress report | `docs/batch-02-progress-report` | — | https://github.com/Gopi2870/House-price-Prediction/pull/20 | `39/39` passed |
