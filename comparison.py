@@ -33,3 +33,11 @@ def rank_houses_by_price(
         for idx, (item, price) in enumerate(zip(items, prices))
     ]
     return sorted(paired, key=lambda entry: entry["price"], reverse=descending)
+
+
+def price_spread(prices: List[float]) -> float:
+    """Return the difference between max and min prices."""
+    if not prices:
+        raise ValueError("prices must not be empty.")
+    numeric = [float(p) for p in prices]
+    return round(max(numeric) - min(numeric), 2)
