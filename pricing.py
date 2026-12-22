@@ -58,3 +58,10 @@ def percentage_difference(price_a: float, price_b: float) -> float:
     if float(price_a) == 0.0:
         raise ValueError("price_a must be non-zero.")
     return round(((float(price_b) - float(price_a)) / float(price_a)) * 100.0, 2)
+
+
+def estimate_annual_property_tax(price: float, tax_rate: float = 0.012) -> float:
+    """Estimate annual property tax for a given property price."""
+    if tax_rate < 0:
+        raise ValueError("tax_rate must be non-negative.")
+    return round(float(price) * float(tax_rate), 2)
