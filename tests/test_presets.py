@@ -1,6 +1,6 @@
 import unittest
 
-from presets import get_preset_by_id, get_presets
+from presets import filter_presets_by_min_quality, get_preset_by_id, get_presets
 from validation import parse_house_features
 
 
@@ -25,6 +25,10 @@ class TestPresets(unittest.TestCase):
         self.assertIsNotNone(preset)
         self.assertEqual(preset["name"], "Family")
         self.assertIsNone(get_preset_by_id("nonexistent"))
+
+    def test_filter_presets_by_min_quality(self):
+        high = filter_presets_by_min_quality(7)
+        self.assertEqual([p["id"] for p in high], ["family", "luxury"])
 
 
 if __name__ == "__main__":
