@@ -3,6 +3,7 @@ import unittest
 from pricing import (
     DEFAULT_PRICE_MULTIPLIER,
     apply_price_adjustment,
+    clamp_price,
     compute_price,
     compute_price_per_sqft,
     estimate_price_range,
@@ -49,6 +50,10 @@ class TestPricing(unittest.TestCase):
 
     def test_round_to_nearest_thousand(self):
         self.assertEqual(round_to_nearest_thousand(245600.0), 246000.0)
+
+    def test_clamp_price(self):
+        self.assertEqual(clamp_price(-500.0, min_price=0.0), 0.0)
+        self.assertEqual(clamp_price(1500.0, min_price=0.0), 1500.0)
 
 
 if __name__ == "__main__":
