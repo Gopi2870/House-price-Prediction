@@ -20,6 +20,7 @@ class TestRequestMetrics(unittest.TestCase):
             m.snapshot(),
             {"predictions": 1, "batch_predictions": 4, "validation_errors": 1},
         )
+        self.assertEqual(m.total_predictions(), 5)
         m.reset()
         self.assertEqual(
             m.snapshot(),

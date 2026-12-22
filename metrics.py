@@ -31,3 +31,7 @@ class RequestMetrics:
         self.predictions = 0
         self.batch_predictions = 0
         self.validation_errors = 0
+
+    def total_predictions(self) -> int:
+        """Return total single and batch predictions recorded."""
+        return self.predictions + self.batch_predictions
