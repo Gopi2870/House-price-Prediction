@@ -145,4 +145,19 @@ Ran 39 tests in 0.008s — OK
 | 87 | Bottom N houses (`bottom_n_houses`) | `feat/batch-09-comparison-bottom-n` | `4961790` | https://github.com/Gopi2870/House-price-Prediction/pull/87 | `96/96` passed |
 | 88 | Feature bounds lookup (`get_feature_bounds`) | `feat/batch-09-validation-bounds` | `53c0aa0` | https://github.com/Gopi2870/House-price-Prediction/pull/88 | `97/97` passed |
 | 89 | Preset names list (`get_preset_names`) | `feat/batch-09-presets-summary` | `a775f8c` | https://github.com/Gopi2870/House-price-Prediction/pull/89 | `98/98` passed |
-| 90 | Batch 09 progress report | `docs/batch-09-progress-report` | — | https://github.com/Gopi2870/House-price-Prediction/pull/90 | `98/98` passed |
+| 90 | Batch 09 progress report | `docs/batch-09-progress-report` | `1b82e3b` | https://github.com/Gopi2870/House-price-Prediction/pull/90 | `98/98` passed |
+
+## Batch 10 Pull Requests (10 / 10)
+
+| # | Feature | Branch | Commit | PR URL | Test Result |
+|---|---------|--------|--------|--------|-------------|
+| 91 | Property score (`compute_property_score`) | `feat/batch-10-property-score` | `bc1496d` | https://github.com/Gopi2870/House-price-Prediction/pull/91 | `99/99` passed |
+| 92 | Format with symbol (`format_with_symbol`) | `feat/batch-10-currency-format-symbol` | `2ad2086` | https://github.com/Gopi2870/House-price-Prediction/pull/92 | `100/100` passed |
+| 93 | History CSV export (`export_history_csv`) | `feat/batch-10-history-to-csv` | `05c4065` | https://github.com/Gopi2870/House-price-Prediction/pull/93 | `101/101` passed |
+| 94 | Affordability summary (`affordability_summary`) | `feat/batch-10-affordability-summary` | `a164837` | https://github.com/Gopi2870/House-price-Prediction/pull/94 | `102/102` passed |
+| 95 | Property tax estimate (`estimate_annual_property_tax`) | `feat/batch-10-pricing-tax-estimate` | `288c48f` | https://github.com/Gopi2870/House-price-Prediction/pull/95 | `103/103` passed |
+| 96 | Price range percentage (`price_range_percentage`) | `feat/batch-10-comparison-range-pct` | `696181f` | https://github.com/Gopi2870/House-price-Prediction/pull/96 | `104/104` passed |
+| 97 | Payload validity check (`is_valid_house_payload`) | `feat/batch-10-validation-is-valid` | `6cc739a` | https://github.com/Gopi2870/House-price-Prediction/pull/97 | `105/105` passed |
+| 98 | Preset count (`count_presets`) | `feat/batch-10-presets-count` | `6617316` | https://github.com/Gopi2870/House-price-Prediction/pull/98 | `106/106` passed |
+| 99 | Metrics error check (`RequestMetrics.has_errors`) | `feat/batch-10-metrics-summary` | `3674cec` | https://github.com/Gopi2870/House-price-Prediction/pull/99 | `106/106` passed |
+| 100 | Batch 10 progress report | `docs/batch-10-progress-report` | — | https://github.com/Gopi2870/House-price-Prediction/pull/100 | `106/106` passed |
