@@ -42,3 +42,15 @@ def compute_basement_to_living_ratio(bsmt_sf: float, living_area: float) -> floa
     if living_area <= 0:
         raise ValueError("living_area must be positive.")
     return round(float(bsmt_sf) / float(living_area), 4)
+
+
+def classify_garage_capacity(garage_cars: int) -> str:
+    """Classify garage capacity into a descriptive label."""
+    cars = int(garage_cars)
+    if cars <= 0:
+        return "No Garage"
+    if cars == 1:
+        return "Single"
+    if cars == 2:
+        return "Double"
+    return "Multi-Car"
