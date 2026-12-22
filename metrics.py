@@ -42,3 +42,7 @@ class RequestMetrics:
         if total == 0:
             return 0.0
         return round(self.validation_errors / total, 4)
+
+    def has_errors(self) -> bool:
+        """Return True if any validation errors have been recorded."""
+        return self.validation_errors > 0
