@@ -3,6 +3,7 @@ import unittest
 from comparison import (
     bottom_n_houses,
     median_price,
+    price_range_percentage,
     price_spread,
     rank_houses_by_price,
     summarize_price_comparison,
@@ -46,6 +47,9 @@ class TestComparison(unittest.TestCase):
     def test_bottom_n_houses(self):
         bottom = bottom_n_houses([{"id": "a"}, {"id": "b"}, {"id": "c"}], [100.0, 300.0, 200.0], n=2)
         self.assertEqual([r["features"]["id"] for r in bottom], ["a", "c"])
+
+    def test_price_range_percentage(self):
+        self.assertEqual(price_range_percentage([100.0, 150.0, 200.0]), 100.0)
 
 
 if __name__ == "__main__":

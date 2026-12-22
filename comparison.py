@@ -67,3 +67,14 @@ def bottom_n_houses(
     if n <= 0:
         raise ValueError("n must be positive.")
     return rank_houses_by_price(items, prices, descending=False)[: int(n)]
+
+
+def price_range_percentage(prices: List[float]) -> float:
+    """Return price spread as a percentage of the minimum price."""
+    if not prices:
+        raise ValueError("prices must not be empty.")
+    numeric = [float(p) for p in prices]
+    min_p = min(numeric)
+    if min_p <= 0:
+        raise ValueError("minimum price must be positive.")
+    return round(((max(numeric) - min_p) / min_p) * 100.0, 2)
