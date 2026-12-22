@@ -9,7 +9,7 @@ from export_utils import predictions_to_csv
 from feature_importance import extract_feature_importance
 from logging_config import get_logger
 from metrics import RequestMetrics
-from presets import get_presets
+from presets import get_preset_by_id, get_presets
 from pricing import compute_price, format_price_text
 from validation import ValidationError, get_feature_schema, parse_house_features
 
@@ -57,6 +57,14 @@ def api_model_importance():
 @app.route("/api/presets", methods=["GET"])
 def api_presets():
     return jsonify({"presets": get_presets()})
+
+
+@app.route("/api/presets/<preset_id>", methods=["GET"])
+def api_preset_detail(preset_id: str):
+    preset = get_preset_by_id(preset_id)
+    if preset is None:
+        return jsonify(build_error_payload("Preset not found.", 404)), 404
+    return jsonify(preset)
 
 
 @app.route("/predict", methods=["POST"])

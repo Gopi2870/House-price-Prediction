@@ -1,6 +1,6 @@
 import unittest
 
-from presets import get_presets
+from presets import get_preset_by_id, get_presets
 from validation import parse_house_features
 
 
@@ -19,6 +19,12 @@ class TestPresets(unittest.TestCase):
         presets[0]["features"]["OverallQual"] = 99
         fresh = get_presets()
         self.assertEqual(fresh[0]["features"]["OverallQual"], 5)
+
+    def test_get_preset_by_id_found_and_missing(self):
+        preset = get_preset_by_id("family")
+        self.assertIsNotNone(preset)
+        self.assertEqual(preset["name"], "Family")
+        self.assertIsNone(get_preset_by_id("nonexistent"))
 
 
 if __name__ == "__main__":
