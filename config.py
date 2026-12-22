@@ -16,4 +16,13 @@ class AppConfig:
         debug_raw = os.environ.get("DEBUG", "true").strip().lower()
         debug = debug_raw in ("1", "true", "yes", "on")
         price_multiplier = float(os.environ.get("PRICE_MULTIPLIER", "80.0"))
-        return cls(port=port, debug=debug, price_multiplier=price_multiplier)
+        cfg = cls(port=port, debug=debug, price_multiplier=price_multiplier)
+        cfg.validate()
+        return cfg
+
+    def validate(self) -> None:
+        """Validate configuration bounds."""
+        if not (1 <= self.port <= 65535):
+            raise ValueError("PORT must be between 1 and 65535.")
+        if self.price_multiplier <= 0:
+            raise ValueError("PRICE_MULTIPLIER must be positive.")
