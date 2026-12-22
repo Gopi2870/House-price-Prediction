@@ -36,3 +36,11 @@ def parse_house_features(payload: Dict[str, Any]) -> List[float]:
         values.append(val)
 
     return values
+
+
+def get_feature_schema() -> List[Dict[str, Any]]:
+    """Return metadata for each expected house feature."""
+    return [
+        {"name": name, "min": min_val, "max": max_val}
+        for name, min_val, max_val in FEATURE_SPECS
+    ]

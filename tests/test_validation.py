@@ -1,6 +1,6 @@
 import unittest
 
-from validation import ValidationError, parse_house_features
+from validation import ValidationError, get_feature_schema, parse_house_features
 
 
 class TestParseHouseFeatures(unittest.TestCase):
@@ -42,6 +42,13 @@ class TestParseHouseFeatures(unittest.TestCase):
     def test_non_dict_payload_raises(self):
         with self.assertRaises(ValidationError):
             parse_house_features(["not", "a", "dict"])
+
+    def test_get_feature_schema_returns_all_six_features(self):
+        schema = get_feature_schema()
+        self.assertEqual(len(schema), 6)
+        self.assertEqual(schema[0]["name"], "OverallQual")
+        self.assertEqual(schema[0]["min"], 1.0)
+        self.assertEqual(schema[0]["max"], 10.0)
 
 
 if __name__ == "__main__":
