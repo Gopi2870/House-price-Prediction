@@ -20,3 +20,9 @@ class PredictionHistory:
 
     def clear(self) -> None:
         self._items.clear()
+
+    def average_predicted_price(self) -> float:
+        """Return the average predicted price in history, or 0.0 if empty."""
+        if not self._items:
+            return 0.0
+        return round(sum(item["price"] for item in self._items) / len(self._items), 2)

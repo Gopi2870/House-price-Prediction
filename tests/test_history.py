@@ -21,6 +21,13 @@ class TestPredictionHistory(unittest.TestCase):
         hist.clear()
         self.assertEqual(hist.recent(), [])
 
+    def test_average_predicted_price(self):
+        hist = PredictionHistory()
+        self.assertEqual(hist.average_predicted_price(), 0.0)
+        hist.add({"OverallQual": 5}, 100.0)
+        hist.add({"OverallQual": 7}, 200.0)
+        self.assertEqual(hist.average_predicted_price(), 150.0)
+
 
 if __name__ == "__main__":
     unittest.main()
