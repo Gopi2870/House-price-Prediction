@@ -29,3 +29,10 @@ def compute_price_per_sqft(price: float, living_area: float) -> float:
     if living_area <= 0:
         raise ValueError("living_area must be positive.")
     return round(float(price) / float(living_area), 2)
+
+
+def apply_price_adjustment(price: float, adjustment_pct: float) -> float:
+    """Apply a percentage adjustment (e.g. -0.05 for 5% discount) to price."""
+    if adjustment_pct <= -1.0:
+        raise ValueError("adjustment_pct must be greater than -1.0.")
+    return round(float(price) * (1.0 + float(adjustment_pct)), 2)

@@ -2,6 +2,7 @@ import unittest
 
 from pricing import (
     DEFAULT_PRICE_MULTIPLIER,
+    apply_price_adjustment,
     compute_price,
     compute_price_per_sqft,
     estimate_price_range,
@@ -36,6 +37,10 @@ class TestPricing(unittest.TestCase):
         self.assertEqual(compute_price_per_sqft(300000.0, 1500.0), 200.0)
         with self.assertRaises(ValueError):
             compute_price_per_sqft(300000.0, 0.0)
+
+    def test_apply_price_adjustment(self):
+        self.assertEqual(apply_price_adjustment(1000.0, -0.10), 900.0)
+        self.assertEqual(apply_price_adjustment(1000.0, 0.05), 1050.0)
 
 
 if __name__ == "__main__":
