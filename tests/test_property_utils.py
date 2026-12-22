@@ -12,6 +12,7 @@ from property_utils import (
     describe_quality,
     has_basement,
     has_garage,
+    is_luxury_property,
     is_modern_build,
     summarize_property,
 )
@@ -84,6 +85,10 @@ class TestPropertyUtils(unittest.TestCase):
 
     def test_compute_living_to_total_ratio(self):
         self.assertEqual(compute_living_to_total_ratio(2000, 1000, 1000), 0.5)
+
+    def test_is_luxury_property(self):
+        self.assertTrue(is_luxury_property(9, 3000))
+        self.assertFalse(is_luxury_property(7, 3000))
 
 
 if __name__ == "__main__":
