@@ -10,6 +10,7 @@ from property_utils import (
     compute_total_area,
     describe_quality,
     has_basement,
+    has_garage,
     is_modern_build,
     summarize_property,
 )
@@ -75,6 +76,10 @@ class TestPropertyUtils(unittest.TestCase):
     def test_is_modern_build(self):
         self.assertTrue(is_modern_build(2005))
         self.assertFalse(is_modern_build(1990))
+
+    def test_has_garage(self):
+        self.assertTrue(has_garage(2, 500))
+        self.assertFalse(has_garage(0, 0))
 
 
 if __name__ == "__main__":
