@@ -70,4 +70,19 @@ Ran 39 tests in 0.008s — OK
 | 37 | Metrics reset (`RequestMetrics.reset`) | `feat/batch-04-metrics-reset` | `afef0b2` | https://github.com/Gopi2870/House-price-Prediction/pull/37 | `58/58` passed |
 | 38 | Config validation (`AppConfig.validate`) | `feat/batch-04-config-validation` | `9de000d` | https://github.com/Gopi2870/House-price-Prediction/pull/38 | `59/59` passed |
 | 39 | README API & test documentation | `feat/batch-04-readme-update` | `fbda657` | https://github.com/Gopi2870/House-price-Prediction/pull/39 | `59/59` passed |
-| 40 | Batch 04 progress report | `docs/batch-04-progress-report` | — | https://github.com/Gopi2870/House-price-Prediction/pull/40 | `59/59` passed |
+| 40 | Batch 04 progress report | `docs/batch-04-progress-report` | `66734ad` | https://github.com/Gopi2870/House-price-Prediction/pull/40 | `59/59` passed |
+
+## Batch 05 Pull Requests (10 / 10)
+
+| # | Feature | Branch | Commit | PR URL | Test Result |
+|---|---------|--------|--------|--------|-------------|
+| 41 | Basement-to-living ratio (`compute_basement_to_living_ratio`) | `feat/batch-05-basement-ratio` | `7cc468c` | https://github.com/Gopi2870/House-price-Prediction/pull/41 | `60/60` passed |
+| 42 | Garage capacity label (`classify_garage_capacity`) | `feat/batch-05-garage-size-label` | `c207952` | https://github.com/Gopi2870/House-price-Prediction/pull/42 | `61/61` passed |
+| 43 | Currency round-trip (`convert_to_usd`) | `feat/batch-05-currency-roundtrip` | `59264f6` | https://github.com/Gopi2870/House-price-Prediction/pull/43 | `62/62` passed |
+| 44 | History price bounds (`PredictionHistory.price_bounds`) | `feat/batch-05-history-min-max` | `a2ae548` | https://github.com/Gopi2870/House-price-Prediction/pull/44 | `63/63` passed |
+| 45 | Down payment helper (`compute_down_payment`) | `feat/batch-05-affordability-down-payment` | `fe5eb5a` | https://github.com/Gopi2870/House-price-Prediction/pull/45 | `64/64` passed |
+| 46 | Price adjustment (`apply_price_adjustment`) | `feat/batch-05-pricing-discount` | `1826ebd` | https://github.com/Gopi2870/House-price-Prediction/pull/46 | `65/65` passed |
+| 47 | Feature names list (`get_feature_names`) | `feat/batch-05-validation-summary` | `79a0454` | https://github.com/Gopi2870/House-price-Prediction/pull/47 | `66/66` passed |
+| 48 | Preset IDs list (`list_preset_ids`) | `feat/batch-05-presets-names` | `bb02a2c` | https://github.com/Gopi2870/House-price-Prediction/pull/48 | `67/67` passed |
+| 49 | Client error check (`is_client_error`) | `feat/batch-05-error-helpers-status` | `af95445` | https://github.com/Gopi2870/House-price-Prediction/pull/49 | `68/68` passed |
+| 50 | Batch 05 progress report | `docs/batch-05-progress-report` | — | https://github.com/Gopi2870/House-price-Prediction/pull/50 | `68/68` passed |
