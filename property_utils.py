@@ -90,3 +90,8 @@ def has_basement(total_bsmt_sf: float) -> bool:
 def is_modern_build(year_built: int, cutoff: int = 2000) -> bool:
     """Return True if the property was built on or after `cutoff`."""
     return int(year_built) >= int(cutoff)
+
+
+def has_garage(garage_cars: int, garage_area: float) -> bool:
+    """Return True if the property has a garage with capacity or area."""
+    return int(garage_cars) > 0 and float(garage_area) > 0.0
