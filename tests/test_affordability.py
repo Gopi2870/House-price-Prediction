@@ -1,6 +1,6 @@
 import unittest
 
-from affordability import estimate_monthly_mortgage
+from affordability import check_dti_ratio, estimate_monthly_mortgage
 
 
 class TestAffordability(unittest.TestCase):
@@ -16,6 +16,13 @@ class TestAffordability(unittest.TestCase):
     def test_estimate_monthly_mortgage_invalid_price_raises(self):
         with self.assertRaises(ValueError):
             estimate_monthly_mortgage(-100.0)
+
+    def test_check_dti_ratio(self):
+        self.assertEqual(
+            check_dti_ratio(1500.0, 5000.0),
+            {"dti_ratio": 0.3, "affordable": True},
+        )
+        self.assertFalse(check_dti_ratio(2500.0, 5000.0)["affordable"])
 
 
 if __name__ == "__main__":

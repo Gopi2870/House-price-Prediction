@@ -33,3 +33,16 @@ def estimate_monthly_mortgage(
         "principal": round(principal, 2),
         "monthly_payment": round(monthly_payment, 2),
     }
+
+
+def check_dti_ratio(
+    monthly_payment: float, monthly_income: float, max_dti: float = 0.36
+) -> Dict[str, object]:
+    """Evaluate debt-to-income ratio against a maximum threshold."""
+    if monthly_income <= 0:
+        raise ValueError("monthly_income must be positive.")
+    dti = float(monthly_payment) / float(monthly_income)
+    return {
+        "dti_ratio": round(dti, 4),
+        "affordable": dti <= float(max_dti),
+    }
