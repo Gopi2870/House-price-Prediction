@@ -67,3 +67,8 @@ def filter_presets_by_min_quality(min_qual: int) -> List[Dict[str, Any]]:
 def list_preset_ids() -> List[str]:
     """Return the list of available preset IDs."""
     return [item["id"] for item in PRESETS]
+
+
+def get_preset_names() -> List[str]:
+    """Return the display names of available presets."""
+    return [item["name"] for item in PRESETS]
