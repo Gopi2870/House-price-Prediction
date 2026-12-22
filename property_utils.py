@@ -54,3 +54,13 @@ def classify_garage_capacity(garage_cars: int) -> str:
     if cars == 2:
         return "Double"
     return "Multi-Car"
+
+
+def classify_living_area(gr_liv_area: float) -> str:
+    """Classify above-grade living area into a size tier."""
+    area = float(gr_liv_area)
+    if area < 1200:
+        return "Compact"
+    if area < 2400:
+        return "Standard"
+    return "Spacious"
