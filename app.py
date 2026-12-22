@@ -3,6 +3,7 @@ import pickle
 import numpy as np
 
 from affordability import estimate_monthly_mortgage
+from api_catalog import get_api_endpoints
 from comparison import summarize_price_comparison
 from error_helpers import build_error_payload, is_api_request
 from export_utils import predictions_to_csv
@@ -42,6 +43,11 @@ def api_metrics():
 @app.route("/api/history", methods=["GET"])
 def api_history():
     return jsonify({"history": history.recent()})
+
+
+@app.route("/api/endpoints", methods=["GET"])
+def api_endpoints():
+    return jsonify({"endpoints": get_api_endpoints()})
 
 
 @app.route("/api/model-info", methods=["GET"])
