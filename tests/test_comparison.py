@@ -1,6 +1,6 @@
 import unittest
 
-from comparison import summarize_price_comparison
+from comparison import rank_houses_by_price, summarize_price_comparison
 
 
 class TestComparison(unittest.TestCase):
@@ -15,6 +15,13 @@ class TestComparison(unittest.TestCase):
     def test_summarize_price_comparison_empty_raises(self):
         with self.assertRaises(ValueError):
             summarize_price_comparison([])
+
+    def test_rank_houses_by_price_orders_descending(self):
+        ranked = rank_houses_by_price(
+            [{"id": "a"}, {"id": "b"}],
+            [100.0, 250.0],
+        )
+        self.assertEqual([r["features"]["id"] for r in ranked], ["b", "a"])
 
 
 if __name__ == "__main__":
