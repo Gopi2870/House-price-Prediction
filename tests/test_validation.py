@@ -2,6 +2,7 @@ import unittest
 
 from validation import (
     ValidationError,
+    get_feature_bounds,
     get_feature_names,
     get_feature_schema,
     parse_house_batch,
@@ -75,6 +76,11 @@ class TestParseHouseFeatures(unittest.TestCase):
             get_feature_names(),
             ["OverallQual", "GrLivArea", "GarageCars", "GarageArea", "TotalBsmtSF", "YearBuilt"],
         )
+
+    def test_get_feature_bounds(self):
+        self.assertEqual(get_feature_bounds("OverallQual"), (1.0, 10.0))
+        with self.assertRaises(ValidationError):
+            get_feature_bounds("UnknownField")
 
 
 if __name__ == "__main__":

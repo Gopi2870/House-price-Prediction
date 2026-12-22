@@ -74,3 +74,11 @@ def parse_house_batch(items: Any) -> List[List[float]]:
 def get_feature_names() -> List[str]:
     """Return the ordered list of expected house feature names."""
     return [name for name, _, _ in FEATURE_SPECS]
+
+
+def get_feature_bounds(feature_name: str) -> Tuple[float, float]:
+    """Return (min, max) bounds for a given feature name."""
+    for name, min_val, max_val in FEATURE_SPECS:
+        if name == feature_name:
+            return (min_val, max_val)
+    raise ValidationError(f"Unknown feature: {feature_name}")
