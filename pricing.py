@@ -22,3 +22,10 @@ def estimate_price_range(price: float, margin_pct: float = 0.10) -> dict:
         "low": round(numeric_price * (1.0 - margin_pct), 2),
         "high": round(numeric_price * (1.0 + margin_pct), 2),
     }
+
+
+def compute_price_per_sqft(price: float, living_area: float) -> float:
+    """Compute price per square foot for positive living area."""
+    if living_area <= 0:
+        raise ValueError("living_area must be positive.")
+    return round(float(price) / float(living_area), 2)

@@ -3,6 +3,7 @@ import unittest
 from pricing import (
     DEFAULT_PRICE_MULTIPLIER,
     compute_price,
+    compute_price_per_sqft,
     estimate_price_range,
     format_price_text,
 )
@@ -30,6 +31,11 @@ class TestPricing(unittest.TestCase):
     def test_estimate_price_range_invalid_margin_raises(self):
         with self.assertRaises(ValueError):
             estimate_price_range(1000.0, margin_pct=1.2)
+
+    def test_compute_price_per_sqft(self):
+        self.assertEqual(compute_price_per_sqft(300000.0, 1500.0), 200.0)
+        with self.assertRaises(ValueError):
+            compute_price_per_sqft(300000.0, 0.0)
 
 
 if __name__ == "__main__":
