@@ -1,6 +1,6 @@
 import unittest
 
-from api_catalog import get_api_endpoints
+from api_catalog import get_api_endpoints, get_endpoints_by_method
 
 
 class TestApiCatalog(unittest.TestCase):
@@ -10,6 +10,11 @@ class TestApiCatalog(unittest.TestCase):
         self.assertIn("/health", paths)
         self.assertIn("/api/predict", paths)
         self.assertIn("/api/endpoints", paths)
+
+    def test_get_endpoints_by_method(self):
+        posts = get_endpoints_by_method("post")
+        self.assertTrue(all(item["method"] == "POST" for item in posts))
+        self.assertGreaterEqual(len(posts), 4)
 
 
 if __name__ == "__main__":
