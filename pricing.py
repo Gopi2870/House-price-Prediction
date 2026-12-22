@@ -41,3 +41,8 @@ def apply_price_adjustment(price: float, adjustment_pct: float) -> float:
 def midpoint_price(low: float, high: float) -> float:
     """Return the midpoint between low and high price bounds."""
     return round((float(low) + float(high)) / 2.0, 2)
+
+
+def round_to_nearest_thousand(price: float) -> float:
+    """Round a price estimate to the nearest thousand."""
+    return round(float(price), -3)
