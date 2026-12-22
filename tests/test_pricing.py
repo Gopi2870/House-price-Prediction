@@ -8,6 +8,7 @@ from pricing import (
     estimate_price_range,
     format_price_text,
     midpoint_price,
+    round_to_nearest_thousand,
 )
 
 
@@ -45,6 +46,9 @@ class TestPricing(unittest.TestCase):
 
     def test_midpoint_price(self):
         self.assertEqual(midpoint_price(900.0, 1100.0), 1000.0)
+
+    def test_round_to_nearest_thousand(self):
+        self.assertEqual(round_to_nearest_thousand(245600.0), 246000.0)
 
 
 if __name__ == "__main__":
