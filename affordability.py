@@ -55,3 +55,10 @@ def compute_down_payment(price: float, down_payment_pct: float = 0.20) -> float:
     if not (0.0 <= down_payment_pct < 1.0):
         raise ValueError("down_payment_pct must be in [0, 1).")
     return round(float(price) * float(down_payment_pct), 2)
+
+
+def compute_annual_mortgage(monthly_payment: float) -> float:
+    """Compute annual mortgage cost from monthly payment."""
+    if monthly_payment < 0:
+        raise ValueError("monthly_payment must be non-negative.")
+    return round(float(monthly_payment) * 12.0, 2)
