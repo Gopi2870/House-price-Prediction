@@ -1,6 +1,7 @@
 import unittest
 
 from presets import (
+    count_presets,
     filter_presets_by_min_quality,
     get_preset_by_id,
     get_preset_names,
@@ -41,6 +42,9 @@ class TestPresets(unittest.TestCase):
 
     def test_get_preset_names(self):
         self.assertEqual(get_preset_names(), ["Starter", "Family", "Luxury Villa"])
+
+    def test_count_presets(self):
+        self.assertEqual(count_presets(), 3)
 
 
 if __name__ == "__main__":

@@ -72,3 +72,8 @@ def list_preset_ids() -> List[str]:
 def get_preset_names() -> List[str]:
     """Return the display names of available presets."""
     return [item["name"] for item in PRESETS]
+
+
+def count_presets() -> int:
+    """Return the number of configured house presets."""
+    return len(PRESETS)
