@@ -1,0 +1,48 @@
+import unittest
+
+from validation import ValidationError, parse_house_features
+
+
+class TestParseHouseFeatures(unittest.TestCase):
+    def setUp(self):
+        self.valid_payload = {
+            "OverallQual": 7,
+            "GrLivArea": 1800,
+            "GarageCars": 2,
+            "GarageArea": 500,
+            "TotalBsmtSF": 900,
+            "YearBuilt": 2005,
+        }
+
+    def test_valid_payload_returns_ordered_floats(self):
+        result = parse_house_features(self.valid_payload)
+        self.assertEqual(result, [7.0, 1800.0, 2.0, 500.0, 900.0, 2005.0])
+
+    def test_missing_field_raises(self):
+        payload = dict(self.valid_payload)
+        del payload["GrLivArea"]
+        with self.assertRaises(ValidationError) as ctx:
+            parse_house_features(payload)
+        self.assertIn("GrLivArea", str(ctx.exception))
+
+    def test_non_numeric_field_raises(self):
+        payload = dict(self.valid_payload)
+        payload["OverallQual"] = "high"
+        with self.assertRaises(ValidationError) as ctx:
+            parse_house_features(payload)
+        self.assertIn("OverallQual", str(ctx.exception))
+
+    def test_out_of_range_field_raises(self):
+        payload = dict(self.valid_payload)
+        payload["YearBuilt"] = 1700
+        with self.assertRaises(ValidationError) as ctx:
+            parse_house_features(payload)
+        self.assertIn("YearBuilt", str(ctx.exception))
+
+    def test_non_dict_payload_raises(self):
+        with self.assertRaises(ValidationError):
+            parse_house_features(["not", "a", "dict"])
+
+
+if __name__ == "__main__":
+    unittest.main()
