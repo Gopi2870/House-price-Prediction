@@ -6,6 +6,7 @@ from pricing import (
     clamp_price,
     compute_price,
     compute_price_per_sqft,
+    estimate_annual_property_tax,
     estimate_price_range,
     format_price_text,
     midpoint_price,
@@ -60,6 +61,9 @@ class TestPricing(unittest.TestCase):
         self.assertEqual(percentage_difference(100.0, 125.0), 25.0)
         with self.assertRaises(ValueError):
             percentage_difference(0.0, 100.0)
+
+    def test_estimate_annual_property_tax(self):
+        self.assertEqual(estimate_annual_property_tax(500000.0, 0.012), 6000.0)
 
 
 if __name__ == "__main__":
