@@ -22,3 +22,9 @@ API_ENDPOINTS: List[Dict[str, str]] = [
 def get_api_endpoints() -> List[Dict[str, str]]:
     """Return a copy of the documented API endpoints."""
     return [dict(item) for item in API_ENDPOINTS]
+
+
+def get_endpoints_by_method(method: str) -> List[Dict[str, str]]:
+    """Return documented API endpoints matching the given HTTP method."""
+    target = method.strip().upper()
+    return [dict(item) for item in API_ENDPOINTS if item["method"] == target]
