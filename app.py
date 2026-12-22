@@ -3,6 +3,7 @@ import pickle
 import numpy as np
 
 from presets import get_presets
+from pricing import compute_price, format_price_text
 from validation import ValidationError, get_feature_schema, parse_house_features
 
 app = Flask(__name__)
@@ -43,10 +44,11 @@ def predict():
         return render_template("index.html", prediction_text=f"Invalid input: {exc}"), 400
 
     prediction = model.predict(features)
+    price = compute_price(prediction[0])
 
     return render_template(
         "index.html",
-        prediction_text=f"Estimated House Price {prediction[0]*80:,.2f}"
+        prediction_text=format_price_text(price)
     )
 
 
@@ -59,10 +61,10 @@ def api_predict():
         return jsonify({"error": str(exc)}), 400
 
     prediction = model.predict(features)
-    price = float(prediction[0] * 80)
+    price = compute_price(prediction[0])
     return jsonify({
         "price": price,
-        "prediction_text": f"Estimated House Price {price:,.2f}"
+        "prediction_text": format_price_text(price)
     })
 
 
@@ -86,10 +88,10 @@ def api_predict_batch():
     predictions = model.predict(parsed_rows)
     results = []
     for pred in predictions:
-        price = float(pred * 80)
+        price = compute_price(pred)
         results.append({
             "price": price,
-            "prediction_text": f"Estimated House Price {price:,.2f}"
+            "prediction_text": format_price_text(price)
         })
 
     return jsonify({"predictions": results})
