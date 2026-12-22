@@ -49,3 +49,12 @@ def median_price(prices: List[float]) -> float:
     if not prices:
         raise ValueError("prices must not be empty.")
     return round(float(statistics.median(float(p) for p in prices)), 2)
+
+
+def top_n_houses(
+    items: List[Dict[str, Any]], prices: List[float], n: int = 3
+) -> List[Dict[str, Any]]:
+    """Return the top `n` highest-priced houses."""
+    if n <= 0:
+        raise ValueError("n must be positive.")
+    return rank_houses_by_price(items, prices, descending=True)[: int(n)]
