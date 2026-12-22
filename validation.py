@@ -69,3 +69,8 @@ def parse_house_batch(items: Any) -> List[List[float]]:
         except ValidationError as exc:
             raise ValidationError(f"Item {idx}: {exc}") from exc
     return parsed
+
+
+def get_feature_names() -> List[str]:
+    """Return the ordered list of expected house feature names."""
+    return [name for name, _, _ in FEATURE_SPECS]

@@ -2,6 +2,7 @@ import unittest
 
 from validation import (
     ValidationError,
+    get_feature_names,
     get_feature_schema,
     parse_house_batch,
     parse_house_features,
@@ -68,6 +69,12 @@ class TestParseHouseFeatures(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         with self.assertRaises(ValidationError):
             parse_house_batch([])
+
+    def test_get_feature_names(self):
+        self.assertEqual(
+            get_feature_names(),
+            ["OverallQual", "GrLivArea", "GarageCars", "GarageArea", "TotalBsmtSF", "YearBuilt"],
+        )
 
 
 if __name__ == "__main__":
