@@ -35,3 +35,10 @@ class RequestMetrics:
     def total_predictions(self) -> int:
         """Return total single and batch predictions recorded."""
         return self.predictions + self.batch_predictions
+
+    def error_rate(self) -> float:
+        """Return validation errors as a fraction of total events, or 0.0."""
+        total = self.total_predictions() + self.validation_errors
+        if total == 0:
+            return 0.0
+        return round(self.validation_errors / total, 4)
