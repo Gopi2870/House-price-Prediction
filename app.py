@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, jsonify
 import pickle
 import numpy as np
 
+from error_helpers import build_error_payload, is_api_request
 from logging_config import get_logger
 from presets import get_presets
 from pricing import compute_price, format_price_text
@@ -98,6 +99,20 @@ def api_predict_batch():
         })
 
     return jsonify({"predictions": results})
+
+
+@app.errorhandler(404)
+def handle_not_found(error):
+    if is_api_request(request.path):
+        return jsonify(build_error_payload("Endpoint not found.", 404)), 404
+    return render_template("index.html", prediction_text="Page not found."), 404
+
+
+@app.errorhandler(405)
+def handle_method_not_allowed(error):
+    if is_api_request(request.path):
+        return jsonify(build_error_payload("Method not allowed.", 405)), 405
+    return render_template("index.html", prediction_text="Method not allowed."), 405
 
 
 if __name__ == "__main__":
