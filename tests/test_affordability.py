@@ -4,6 +4,7 @@ from affordability import (
     check_dti_ratio,
     compute_annual_mortgage,
     compute_down_payment,
+    compute_loan_amount,
     estimate_monthly_mortgage,
 )
 
@@ -38,6 +39,9 @@ class TestAffordability(unittest.TestCase):
         self.assertEqual(compute_annual_mortgage(2000.0), 24000.0)
         with self.assertRaises(ValueError):
             compute_annual_mortgage(-10.0)
+
+    def test_compute_loan_amount(self):
+        self.assertEqual(compute_loan_amount(500000.0, 0.20), 400000.0)
 
 
 if __name__ == "__main__":

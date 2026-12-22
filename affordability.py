@@ -62,3 +62,9 @@ def compute_annual_mortgage(monthly_payment: float) -> float:
     if monthly_payment < 0:
         raise ValueError("monthly_payment must be non-negative.")
     return round(float(monthly_payment) * 12.0, 2)
+
+
+def compute_loan_amount(price: float, down_payment_pct: float = 0.20) -> float:
+    """Compute loan principal after subtracting the down payment."""
+    down = compute_down_payment(price, down_payment_pct)
+    return round(float(price) - down, 2)
