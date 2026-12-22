@@ -1,8 +1,9 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, Response, render_template, request, jsonify
 import pickle
 import numpy as np
 
 from error_helpers import build_error_payload, is_api_request
+from export_utils import predictions_to_csv
 from logging_config import get_logger
 from presets import get_presets
 from pricing import compute_price, format_price_text
@@ -99,6 +100,28 @@ def api_predict_batch():
         })
 
     return jsonify({"predictions": results})
+
+
+@app.route("/api/export/csv", methods=["POST"])
+def api_export_csv():
+    data = request.get_json(force=True, silent=True)
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list) or not data["items"]:
+        return jsonify({"error": "Request body must include a non-empty 'items' list."}), 400
+
+    parsed_rows = []
+    for idx, item in enumerate(data["items"]):
+        try:
+            parsed_rows.append(parse_house_features(item))
+        except ValidationError as exc:
+            return jsonify({"error": f"Item {idx}: {exc}"}), 400
+
+    prices = [compute_price(pred) for pred in model.predict(parsed_rows)]
+    csv_text = predictions_to_csv(data["items"], prices)
+    return Response(
+        csv_text,
+        mimetype="text/csv",
+        headers={"Content-Disposition": "attachment; filename=predictions.csv"},
+    )
 
 
 @app.errorhandler(404)
