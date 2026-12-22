@@ -2,11 +2,13 @@ from flask import Flask, render_template, request, jsonify
 import pickle
 import numpy as np
 
+from logging_config import get_logger
 from presets import get_presets
 from pricing import compute_price, format_price_text
 from validation import ValidationError, get_feature_schema, parse_house_features
 
 app = Flask(__name__)
+logger = get_logger()
 
 # Load the trained model
 with open("house_price_model.pkl", "rb") as f:
@@ -62,6 +64,7 @@ def api_predict():
 
     prediction = model.predict(features)
     price = compute_price(prediction[0])
+    logger.info("API prediction generated: price=%.2f", price)
     return jsonify({
         "price": price,
         "prediction_text": format_price_text(price)
