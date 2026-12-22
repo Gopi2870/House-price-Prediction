@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, jsonify
 import pickle
 import numpy as np
 
-from validation import ValidationError, parse_house_features
+from validation import ValidationError, get_feature_schema, parse_house_features
 
 app = Flask(__name__)
 
@@ -19,6 +19,14 @@ def home():
 @app.route("/health", methods=["GET"])
 def health():
     return jsonify({"status": "ok", "model_loaded": model is not None})
+
+
+@app.route("/api/model-info", methods=["GET"])
+def api_model_info():
+    return jsonify({
+        "model_type": type(model).__name__,
+        "features": get_feature_schema(),
+    })
 
 
 @app.route("/predict", methods=["POST"])
