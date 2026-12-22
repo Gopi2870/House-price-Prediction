@@ -81,3 +81,15 @@ def compute_ltv_ratio(loan_amount: float, property_price: float) -> float:
     if property_price <= 0:
         raise ValueError("property_price must be positive.")
     return round(float(loan_amount) / float(property_price), 4)
+
+
+def affordability_summary(price: float, monthly_income: float) -> Dict[str, object]:
+    """Return combined mortgage and DTI affordability summary."""
+    mortgage = estimate_monthly_mortgage(price)
+    dti = check_dti_ratio(mortgage["monthly_payment"], monthly_income)
+    return {
+        "principal": mortgage["principal"],
+        "monthly_payment": mortgage["monthly_payment"],
+        "dti_ratio": dti["dti_ratio"],
+        "affordable": dti["affordable"],
+    }
