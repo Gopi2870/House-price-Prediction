@@ -1,6 +1,6 @@
 import unittest
 
-from currency import convert_price, get_supported_currencies
+from currency import convert_price, format_converted_price, get_supported_currencies
 
 
 class TestCurrency(unittest.TestCase):
@@ -14,6 +14,9 @@ class TestCurrency(unittest.TestCase):
     def test_convert_price_unsupported_raises(self):
         with self.assertRaises(ValueError):
             convert_price(1000.0, "XYZ")
+
+    def test_format_converted_price(self):
+        self.assertEqual(format_converted_price(1000.0, "eur"), "EUR 920.00")
 
 
 if __name__ == "__main__":

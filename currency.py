@@ -21,3 +21,9 @@ def convert_price(amount_usd: float, currency: str = "USD") -> float:
     if code not in EXCHANGE_RATES:
         raise ValueError(f"Unsupported currency: {currency}")
     return round(float(amount_usd) * EXCHANGE_RATES[code], 2)
+
+
+def format_converted_price(amount_usd: float, currency: str = "USD") -> str:
+    """Convert and format a USD price with its currency code."""
+    converted = convert_price(amount_usd, currency)
+    return f"{currency.strip().upper()} {converted:,.2f}"

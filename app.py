@@ -5,6 +5,7 @@ import numpy as np
 from affordability import estimate_monthly_mortgage
 from api_catalog import get_api_endpoints
 from comparison import summarize_price_comparison
+from currency import get_supported_currencies
 from error_helpers import build_error_payload, is_api_request
 from export_utils import predictions_to_csv
 from feature_importance import extract_feature_importance
@@ -48,6 +49,11 @@ def api_history():
 @app.route("/api/endpoints", methods=["GET"])
 def api_endpoints():
     return jsonify({"endpoints": get_api_endpoints()})
+
+
+@app.route("/api/currencies", methods=["GET"])
+def api_currencies():
+    return jsonify({"currencies": get_supported_currencies()})
 
 
 @app.route("/api/model-info", methods=["GET"])
