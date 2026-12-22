@@ -2,6 +2,7 @@ from flask import Flask, Response, render_template, request, jsonify
 import pickle
 import numpy as np
 
+from affordability import estimate_monthly_mortgage
 from comparison import summarize_price_comparison
 from error_helpers import build_error_payload, is_api_request
 from export_utils import predictions_to_csv
@@ -159,6 +160,23 @@ def api_compare():
     summary = summarize_price_comparison(prices)
     summary["prices"] = prices
     return jsonify(summary)
+
+
+@app.route("/api/affordability", methods=["POST"])
+def api_affordability():
+    data = request.get_json(force=True, silent=True)
+    if not isinstance(data, dict) or "price" not in data:
+        return jsonify({"error": "Request body must include 'price'."}), 400
+    try:
+        result = estimate_monthly_mortgage(
+            price=float(data["price"]),
+            down_payment_pct=float(data.get("down_payment_pct", 0.20)),
+            annual_rate=float(data.get("annual_rate", 0.065)),
+            years=int(data.get("years", 30)),
+        )
+    except (TypeError, ValueError) as exc:
+        return jsonify({"error": str(exc)}), 400
+    return jsonify(result)
 
 
 @app.errorhandler(404)
