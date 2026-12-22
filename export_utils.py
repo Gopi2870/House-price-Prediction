@@ -4,7 +4,7 @@ import csv
 import io
 from typing import Any, Dict, List
 
-from validation import FEATURE_SPECS
+from validation import FEATURE_SPECS, parse_house_features
 
 
 def predictions_to_csv(items: List[Dict[str, Any]], prices: List[float]) -> str:
@@ -19,3 +19,19 @@ def predictions_to_csv(items: List[Dict[str, Any]], prices: List[float]) -> str:
         writer.writerow(row)
 
     return output.getvalue()
+
+
+def parse_csv_houses(csv_text: str) -> List[Dict[str, float]]:
+    """Parse CSV text into a list of validated house feature dicts."""
+    if not isinstance(csv_text, str) or not csv_text.strip():
+        raise ValueError("CSV text must not be empty.")
+
+    reader = csv.DictReader(io.StringIO(csv_text.strip()))
+    feature_names = [name for name, _, _ in FEATURE_SPECS]
+    rows: List[Dict[str, float]] = []
+    for raw_row in reader:
+        values = parse_house_features(raw_row)
+        rows.append(dict(zip(feature_names, values)))
+    if not rows:
+        raise ValueError("CSV contains no data rows.")
+    return rows
