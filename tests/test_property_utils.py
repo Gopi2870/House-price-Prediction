@@ -7,6 +7,7 @@ from property_utils import (
     compute_basement_to_living_ratio,
     compute_garage_to_living_ratio,
     compute_property_age,
+    compute_total_area,
     describe_quality,
     summarize_property,
 )
@@ -61,6 +62,9 @@ class TestPropertyUtils(unittest.TestCase):
         self.assertEqual(summary["quality_tier"], "Above Average")
         self.assertEqual(summary["size_tier"], "Standard")
         self.assertEqual(summary["garage_tier"], "Double")
+
+    def test_compute_total_area(self):
+        self.assertEqual(compute_total_area(1800, 900, 500), 3200.0)
 
 
 if __name__ == "__main__":
