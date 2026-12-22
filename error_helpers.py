@@ -16,3 +16,8 @@ def build_error_payload(message: str, status_code: int) -> Dict[str, Any]:
 def is_client_error(status_code: int) -> bool:
     """Return True if status_code is in the 4xx client error range."""
     return 400 <= int(status_code) < 500
+
+
+def is_server_error(status_code: int) -> bool:
+    """Return True if status_code is in the 5xx server error range."""
+    return 500 <= int(status_code) < 600
