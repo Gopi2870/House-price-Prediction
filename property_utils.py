@@ -75,3 +75,8 @@ def summarize_property(features: dict) -> dict:
         "size_tier": classify_living_area(features["GrLivArea"]),
         "garage_tier": classify_garage_capacity(features["GarageCars"]),
     }
+
+
+def compute_total_area(gr_liv_area: float, total_bsmt_sf: float, garage_area: float) -> float:
+    """Return combined living, basement, and garage square footage."""
+    return round(float(gr_liv_area) + float(total_bsmt_sf) + float(garage_area), 2)
