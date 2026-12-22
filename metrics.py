@@ -26,3 +26,8 @@ class RequestMetrics:
             "batch_predictions": self.batch_predictions,
             "validation_errors": self.validation_errors,
         }
+
+    def reset(self) -> None:
+        self.predictions = 0
+        self.batch_predictions = 0
+        self.validation_errors = 0
