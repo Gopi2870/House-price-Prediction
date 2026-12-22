@@ -7,6 +7,7 @@ from comparison import summarize_price_comparison
 from error_helpers import build_error_payload, is_api_request
 from export_utils import predictions_to_csv
 from feature_importance import extract_feature_importance
+from history import PredictionHistory
 from logging_config import get_logger
 from metrics import RequestMetrics
 from presets import get_preset_by_id, get_presets
@@ -16,6 +17,7 @@ from validation import ValidationError, get_feature_schema, parse_house_features
 app = Flask(__name__)
 logger = get_logger()
 metrics = RequestMetrics()
+history = PredictionHistory()
 
 # Load the trained model
 with open("house_price_model.pkl", "rb") as f:
@@ -35,6 +37,11 @@ def health():
 @app.route("/api/metrics", methods=["GET"])
 def api_metrics():
     return jsonify(metrics.snapshot())
+
+
+@app.route("/api/history", methods=["GET"])
+def api_history():
+    return jsonify({"history": history.recent()})
 
 
 @app.route("/api/model-info", methods=["GET"])
