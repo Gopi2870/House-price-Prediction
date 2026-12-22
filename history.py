@@ -46,3 +46,8 @@ class PredictionHistory:
         """Return prediction records with price >= min_price."""
         threshold = float(min_price)
         return [dict(item) for item in self._items if item["price"] >= threshold]
+
+    def filter_below_price(self, max_price: float) -> List[Dict[str, Any]]:
+        """Return prediction records with price <= max_price."""
+        threshold = float(max_price)
+        return [dict(item) for item in self._items if item["price"] <= threshold]
