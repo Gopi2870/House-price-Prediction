@@ -115,4 +115,19 @@ Ran 39 tests in 0.008s — OK
 | 67 | Median price (`median_price`) | `feat/batch-07-comparison-median` | `660c49a` | https://github.com/Gopi2870/House-price-Prediction/pull/67 | `82/82` passed |
 | 68 | Total predictions (`RequestMetrics.total_predictions`) | `feat/batch-07-metrics-total` | `6ae219a` | https://github.com/Gopi2870/House-price-Prediction/pull/68 | `82/82` passed |
 | 69 | Server error check (`is_server_error`) | `feat/batch-07-error-helpers-server` | `54addf6` | https://github.com/Gopi2870/House-price-Prediction/pull/69 | `83/83` passed |
-| 70 | Batch 07 progress report | `docs/batch-07-progress-report` | — | https://github.com/Gopi2870/House-price-Prediction/pull/70 | `83/83` passed |
+| 70 | Batch 07 progress report | `docs/batch-07-progress-report` | `756364c` | https://github.com/Gopi2870/House-price-Prediction/pull/70 | `83/83` passed |
+
+## Batch 08 Pull Requests (10 / 10)
+
+| # | Feature | Branch | Commit | PR URL | Test Result |
+|---|---------|--------|--------|--------|-------------|
+| 71 | Modern build check (`is_modern_build`) | `feat/batch-08-is-modern` | `359aab6` | https://github.com/Gopi2870/House-price-Prediction/pull/71 | `84/84` passed |
+| 72 | Garage check (`has_garage`) | `feat/batch-08-has-garage` | `69d5ca2` | https://github.com/Gopi2870/House-price-Prediction/pull/72 | `85/85` passed |
+| 73 | Currency symbol (`get_currency_symbol`) | `feat/batch-08-currency-symbol` | `a8103c6` | https://github.com/Gopi2870/House-price-Prediction/pull/73 | `86/86` passed |
+| 74 | History price filter (`filter_above_price`) | `feat/batch-08-history-filter` | `51700e2` | https://github.com/Gopi2870/House-price-Prediction/pull/74 | `86/86` passed |
+| 75 | Total loan interest (`compute_total_interest`) | `feat/batch-08-affordability-total-interest` | `6ecbbdc` | https://github.com/Gopi2870/House-price-Prediction/pull/75 | `87/87` passed |
+| 76 | Price clamping (`clamp_price`) | `feat/batch-08-pricing-clamp` | `3d561f8` | https://github.com/Gopi2870/House-price-Prediction/pull/76 | `88/88` passed |
+| 77 | Top N houses (`top_n_houses`) | `feat/batch-08-comparison-top-n` | `881b631` | https://github.com/Gopi2870/House-price-Prediction/pull/77 | `89/89` passed |
+| 78 | Metrics error rate (`RequestMetrics.error_rate`) | `feat/batch-08-metrics-error-rate` | `2d21291` | https://github.com/Gopi2870/House-price-Prediction/pull/78 | `89/89` passed |
+| 79 | API endpoint count (`count_endpoints`) | `feat/batch-08-api-catalog-count` | `1fd1879` | https://github.com/Gopi2870/House-price-Prediction/pull/79 | `90/90` passed |
+| 80 | Batch 08 progress report | `docs/batch-08-progress-report` | — | https://github.com/Gopi2870/House-price-Prediction/pull/80 | `90/90` passed |
