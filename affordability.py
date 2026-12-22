@@ -74,3 +74,10 @@ def compute_total_interest(monthly_payment: float, years: int, principal: float)
     """Compute total interest paid over the life of the loan."""
     total_paid = float(monthly_payment) * int(years) * 12
     return round(max(0.0, total_paid - float(principal)), 2)
+
+
+def compute_ltv_ratio(loan_amount: float, property_price: float) -> float:
+    """Compute loan-to-value ratio for a positive property price."""
+    if property_price <= 0:
+        raise ValueError("property_price must be positive.")
+    return round(float(loan_amount) / float(property_price), 4)
