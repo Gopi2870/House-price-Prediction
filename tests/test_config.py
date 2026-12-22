@@ -24,6 +24,12 @@ class TestAppConfig(unittest.TestCase):
             self.assertFalse(cfg.debug)
             self.assertEqual(cfg.price_multiplier, 100.5)
 
+    def test_validate_rejects_invalid_port_and_multiplier(self):
+        with self.assertRaises(ValueError):
+            AppConfig(port=70000).validate()
+        with self.assertRaises(ValueError):
+            AppConfig(price_multiplier=0.0).validate()
+
 
 if __name__ == "__main__":
     unittest.main()
