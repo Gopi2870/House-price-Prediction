@@ -35,3 +35,10 @@ def describe_quality(overall_qual: int) -> str:
     if qual <= 8:
         return "Above Average"
     return "Luxury"
+
+
+def compute_basement_to_living_ratio(bsmt_sf: float, living_area: float) -> float:
+    """Return basement area as a fraction of living area."""
+    if living_area <= 0:
+        raise ValueError("living_area must be positive.")
+    return round(float(bsmt_sf) / float(living_area), 4)
