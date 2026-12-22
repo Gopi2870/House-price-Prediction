@@ -26,3 +26,10 @@ class PredictionHistory:
         if not self._items:
             return 0.0
         return round(sum(item["price"] for item in self._items) / len(self._items), 2)
+
+    def price_bounds(self) -> Dict[str, float]:
+        """Return min and max predicted prices in history, or 0.0 if empty."""
+        if not self._items:
+            return {"min": 0.0, "max": 0.0}
+        prices = [item["price"] for item in self._items]
+        return {"min": min(prices), "max": max(prices)}

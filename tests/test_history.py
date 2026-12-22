@@ -28,6 +28,13 @@ class TestPredictionHistory(unittest.TestCase):
         hist.add({"OverallQual": 7}, 200.0)
         self.assertEqual(hist.average_predicted_price(), 150.0)
 
+    def test_price_bounds(self):
+        hist = PredictionHistory()
+        self.assertEqual(hist.price_bounds(), {"min": 0.0, "max": 0.0})
+        hist.add({"OverallQual": 5}, 120.0)
+        hist.add({"OverallQual": 8}, 340.0)
+        self.assertEqual(hist.price_bounds(), {"min": 120.0, "max": 340.0})
+
 
 if __name__ == "__main__":
     unittest.main()
