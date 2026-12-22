@@ -35,3 +35,11 @@ def convert_to_usd(amount: float, currency: str = "USD") -> float:
     if code not in EXCHANGE_RATES:
         raise ValueError(f"Unsupported currency: {currency}")
     return round(float(amount) / EXCHANGE_RATES[code], 2)
+
+
+def get_exchange_rate(currency: str) -> float:
+    """Return the exchange rate from USD to `currency`."""
+    code = currency.strip().upper()
+    if code not in EXCHANGE_RATES:
+        raise ValueError(f"Unsupported currency: {currency}")
+    return EXCHANGE_RATES[code]
