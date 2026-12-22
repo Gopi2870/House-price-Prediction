@@ -1,6 +1,11 @@
 import unittest
 
-from error_helpers import build_error_payload, is_api_request, is_client_error
+from error_helpers import (
+    build_error_payload,
+    is_api_request,
+    is_client_error,
+    is_server_error,
+)
 
 
 class TestErrorHelpers(unittest.TestCase):
@@ -20,6 +25,11 @@ class TestErrorHelpers(unittest.TestCase):
         self.assertTrue(is_client_error(400))
         self.assertTrue(is_client_error(404))
         self.assertFalse(is_client_error(500))
+
+    def test_is_server_error(self):
+        self.assertTrue(is_server_error(500))
+        self.assertTrue(is_server_error(503))
+        self.assertFalse(is_server_error(404))
 
 
 if __name__ == "__main__":
