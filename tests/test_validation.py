@@ -3,6 +3,7 @@ import unittest
 from validation import (
     ValidationError,
     get_feature_schema,
+    parse_house_batch,
     parse_house_features,
     sanitize_house_payload,
 )
@@ -61,6 +62,12 @@ class TestParseHouseFeatures(unittest.TestCase):
             sanitize_house_payload(raw),
             {"OverallQual": "7", "GrLivArea": "1800"},
         )
+
+    def test_parse_house_batch_valid_and_empty(self):
+        rows = parse_house_batch([self.valid_payload])
+        self.assertEqual(len(rows), 1)
+        with self.assertRaises(ValidationError):
+            parse_house_batch([])
 
 
 if __name__ == "__main__":
