@@ -44,3 +44,15 @@ def get_feature_schema() -> List[Dict[str, Any]]:
         {"name": name, "min": min_val, "max": max_val}
         for name, min_val, max_val in FEATURE_SPECS
     ]
+
+
+def sanitize_house_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """Strip whitespace from keys and string values in a house payload."""
+    if not isinstance(payload, dict):
+        raise ValidationError("Request payload must be a JSON object.")
+    cleaned: Dict[str, Any] = {}
+    for key, val in payload.items():
+        clean_key = key.strip() if isinstance(key, str) else key
+        clean_val = val.strip() if isinstance(val, str) else val
+        cleaned[clean_key] = clean_val
+    return cleaned
