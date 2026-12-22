@@ -21,6 +21,7 @@ class TestRequestMetrics(unittest.TestCase):
             {"predictions": 1, "batch_predictions": 4, "validation_errors": 1},
         )
         self.assertEqual(m.total_predictions(), 5)
+        self.assertAlmostEqual(m.error_rate(), 1 / 6, places=4)
         m.reset()
         self.assertEqual(
             m.snapshot(),
