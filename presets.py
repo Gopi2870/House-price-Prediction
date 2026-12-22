@@ -1,6 +1,6 @@
 """Standard house configuration presets for quick predictions."""
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 PRESETS: List[Dict[str, Any]] = [
     {
@@ -45,3 +45,11 @@ PRESETS: List[Dict[str, Any]] = [
 def get_presets() -> List[Dict[str, Any]]:
     """Return a copy of the available house presets."""
     return [dict(item, features=dict(item["features"])) for item in PRESETS]
+
+
+def get_preset_by_id(preset_id: str) -> Optional[Dict[str, Any]]:
+    """Return a single preset matching `preset_id`, or None if not found."""
+    for item in PRESETS:
+        if item["id"] == preset_id:
+            return dict(item, features=dict(item["features"]))
+    return None
