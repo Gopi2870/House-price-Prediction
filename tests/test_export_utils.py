@@ -1,7 +1,12 @@
 import json
 import unittest
 
-from export_utils import parse_csv_houses, predictions_to_csv, predictions_to_json
+from export_utils import (
+    export_history_csv,
+    parse_csv_houses,
+    predictions_to_csv,
+    predictions_to_json,
+)
 
 
 class TestExportUtils(unittest.TestCase):
@@ -39,6 +44,11 @@ class TestExportUtils(unittest.TestCase):
         payload = predictions_to_json([{"OverallQual": 7}], [123456.789])
         data = json.loads(payload)
         self.assertEqual(data["predictions"][0]["estimated_price"], 123456.79)
+
+    def test_export_history_csv(self):
+        csv_text = export_history_csv([{"features": {"OverallQual": 7}, "price": 500.0}])
+        self.assertIn("EstimatedPrice", csv_text)
+        self.assertIn("500.00", csv_text)
 
 
 if __name__ == "__main__":

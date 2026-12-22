@@ -45,3 +45,10 @@ def predictions_to_json(items: List[Dict[str, Any]], prices: List[float]) -> str
         for item, price in zip(items, prices)
     ]
     return json.dumps({"predictions": records}, indent=2)
+
+
+def export_history_csv(history_items: List[Dict[str, Any]]) -> str:
+    """Export PredictionHistory records to a CSV string."""
+    items = [entry["features"] for entry in history_items]
+    prices = [entry["price"] for entry in history_items]
+    return predictions_to_csv(items, prices)
