@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D House Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <div class="hud-toolbar">
+        <button type="button" id="toggle-rotate" class="tool-btn active" title="Toggle Auto-Rotate">🔄 Auto-Rotate</button>
+        <button type="button" id="reset-camera" class="tool-btn" title="Reset Camera">🎥 Reset View</button>
+        <button type="button" id="toggle-theme" class="tool-btn" title="Toggle Day/Night">🌙 Night</button>
+    </div>
+
+    <div class="hud-hint">Drag to orbit • Scroll to zoom • Right-click to pan</div>
+
+    <aside class="hud-panel">
+        <div class="panel-header">
+            <h1>🏠 3D House Predictor</h1>
+            <p>Adjust parameters to morph the 3D model &amp; predict price</p>
+        </div>
+
+        <div class="presets-row">
+            <button type="button" class="preset-btn" data-preset="starter">Starter</button>
+            <button type="button" class="preset-btn" data-preset="family">Family</button>
+            <button type="button" class="preset-btn" data-preset="villa">Luxury Villa</button>
+        </div>
+
+        <form id="predict-form" action="/predict" method="POST">
+            <div class="control-group">
+                <div class="label-row">
+                    <label for="OverallQual">Quality (1–10)</label>
+                    <input type="number" id="OverallQual" name="OverallQual" value="7" min="1" max="10" required>
+                </div>
+                <input type="range" id="OverallQual-range" min="1" max="10" value="7">
+            </div>
+
+            <div class="control-group">
+                <div class="label-row">
+                    <label for="GrLivArea">Living Area (sq ft)</label>
+                    <input type="number" id="GrLivArea" name="GrLivArea" value="1800" min="400" max="10000" step="50" required>
+                </div>
+                <input type="range" id="GrLivArea-range" min="400" max="10000" step="50" value="1800">
+            </div>
+
+            <div class="control-group">
+                <div class="label-row">
+                    <label for="GarageCars">Garage Cars</label>
+                    <input type="number" id="GarageCars" name="GarageCars" value="2" min="0" max="6" required>
+                </div>
+                <input type="range" id="GarageCars-range" min="0" max="6" value="2">
+            </div>
+
+            <div class="control-group">
+                <div class="label-row">
+                    <label for="GarageArea">Garage Area (sq ft)</label>
+                    <input type="number" id="GarageArea" name="GarageArea" value="500" min="0" max="2500" step="25" required>
+                </div>
+                <input type="range" id="GarageArea-range" min="0" max="2500" step="25" value="500">
+            </div>
+
+            <div class="control-group">
+                <div class="label-row">
+                    <label for="TotalBsmtSF">Basement (sq ft)</label>
+                    <input type="number" id="TotalBsmtSF" name="TotalBsmtSF" value="900" min="0" max="6000" step="50" required>
+                </div>
+                <input type="range" id="TotalBsmtSF-range" min="0" max="6000" step="50" value="900">
+            </div>
+
+            <div class="control-group">
+                <div class="label-row">
+                    <label for="YearBuilt">Year Built</label>
+                    <input type="number" id="YearBuilt" name="YearBuilt" value="2005" min="1850" max="2030" required>
+                </div>
+                <input type="range" id="YearBuilt-range" min="1850" max="2030" value="2005">
+            </div>
+
+            <button type="submit" id="predict-btn" class="predict-btn">Predict Price</button>
+        </form>
+
+        <div id="result-box" class="result {% if not prediction_text %}hidden{% endif %}">
+            {{ prediction_text if prediction_text else '' }}
+        </div>
+
+        <div id="history-section" class="history-section hidden">
+            <h3>Recent Predictions</h3>
+            <ul id="history-list"></ul>
+        </div>
+    </aside>
+
+    <script type="module" src="{{ url_for('static', filename='scene3d.js') }}"></script>
+</body>
+</html>
