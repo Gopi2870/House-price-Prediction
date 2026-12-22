@@ -28,3 +28,8 @@ def get_endpoints_by_method(method: str) -> List[Dict[str, str]]:
     """Return documented API endpoints matching the given HTTP method."""
     target = method.strip().upper()
     return [dict(item) for item in API_ENDPOINTS if item["method"] == target]
+
+
+def count_endpoints() -> int:
+    """Return the total number of documented API endpoints."""
+    return len(API_ENDPOINTS)

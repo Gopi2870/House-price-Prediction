@@ -1,6 +1,6 @@
 import unittest
 
-from api_catalog import get_api_endpoints, get_endpoints_by_method
+from api_catalog import count_endpoints, get_api_endpoints, get_endpoints_by_method
 
 
 class TestApiCatalog(unittest.TestCase):
@@ -15,6 +15,9 @@ class TestApiCatalog(unittest.TestCase):
         posts = get_endpoints_by_method("post")
         self.assertTrue(all(item["method"] == "POST" for item in posts))
         self.assertGreaterEqual(len(posts), 4)
+
+    def test_count_endpoints(self):
+        self.assertEqual(count_endpoints(), len(get_api_endpoints()))
 
 
 if __name__ == "__main__":
