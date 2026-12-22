@@ -69,3 +69,10 @@ def get_currency_symbol(currency: str = "USD") -> str:
 def is_supported_currency(currency: str) -> bool:
     """Return True if `currency` is a supported currency code."""
     return isinstance(currency, str) and currency.strip().upper() in EXCHANGE_RATES
+
+
+def format_with_symbol(amount_usd: float, currency: str = "USD") -> str:
+    """Convert a USD amount and format it with its currency symbol."""
+    symbol = get_currency_symbol(currency)
+    converted = convert_price(amount_usd, currency)
+    return f"{symbol}{converted:,.2f}"
