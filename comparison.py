@@ -20,3 +20,16 @@ def summarize_price_comparison(prices: List[float]) -> Dict[str, Any]:
         "average_price": avg_price,
         "deltas_from_average": [p - avg_price for p in numeric_prices],
     }
+
+
+def rank_houses_by_price(
+    items: List[Dict[str, Any]], prices: List[float], descending: bool = True
+) -> List[Dict[str, Any]]:
+    """Return items paired with prices, sorted by price."""
+    if len(items) != len(prices):
+        raise ValueError("items and prices must have the same length.")
+    paired = [
+        {"index": idx, "features": dict(item), "price": float(price)}
+        for idx, (item, price) in enumerate(zip(items, prices))
+    ]
+    return sorted(paired, key=lambda entry: entry["price"], reverse=descending)
