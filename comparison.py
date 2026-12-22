@@ -1,5 +1,6 @@
 """Comparison summary helpers for multiple house price predictions."""
 
+import statistics
 from typing import Any, Dict, List
 
 
@@ -41,3 +42,10 @@ def price_spread(prices: List[float]) -> float:
         raise ValueError("prices must not be empty.")
     numeric = [float(p) for p in prices]
     return round(max(numeric) - min(numeric), 2)
+
+
+def median_price(prices: List[float]) -> float:
+    """Return the median of a non-empty list of prices."""
+    if not prices:
+        raise ValueError("prices must not be empty.")
+    return round(float(statistics.median(float(p) for p in prices)), 2)
