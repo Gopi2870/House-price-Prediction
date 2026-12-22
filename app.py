@@ -5,6 +5,7 @@ import numpy as np
 from comparison import summarize_price_comparison
 from error_helpers import build_error_payload, is_api_request
 from export_utils import predictions_to_csv
+from feature_importance import extract_feature_importance
 from logging_config import get_logger
 from presets import get_presets
 from pricing import compute_price, format_price_text
@@ -33,6 +34,15 @@ def api_model_info():
     return jsonify({
         "model_type": type(model).__name__,
         "features": get_feature_schema(),
+    })
+
+
+@app.route("/api/model-importance", methods=["GET"])
+def api_model_importance():
+    feature_names = [item["name"] for item in get_feature_schema()]
+    coefs = getattr(model, "coef_", [])
+    return jsonify({
+        "importance": extract_feature_importance(coefs, feature_names)
     })
 
 
