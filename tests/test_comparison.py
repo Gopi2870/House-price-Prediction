@@ -5,6 +5,7 @@ from comparison import (
     price_spread,
     rank_houses_by_price,
     summarize_price_comparison,
+    top_n_houses,
 )
 
 
@@ -36,6 +37,10 @@ class TestComparison(unittest.TestCase):
     def test_median_price(self):
         self.assertEqual(median_price([100.0, 300.0, 200.0]), 200.0)
         self.assertEqual(median_price([100.0, 200.0]), 150.0)
+
+    def test_top_n_houses(self):
+        top = top_n_houses([{"id": "a"}, {"id": "b"}, {"id": "c"}], [100.0, 300.0, 200.0], n=2)
+        self.assertEqual([r["features"]["id"] for r in top], ["b", "c"])
 
 
 if __name__ == "__main__":
