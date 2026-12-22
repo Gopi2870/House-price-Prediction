@@ -2,6 +2,7 @@ from flask import Flask, Response, render_template, request, jsonify
 import pickle
 import numpy as np
 
+from comparison import summarize_price_comparison
 from error_helpers import build_error_payload, is_api_request
 from export_utils import predictions_to_csv
 from logging_config import get_logger
@@ -122,6 +123,25 @@ def api_export_csv():
         mimetype="text/csv",
         headers={"Content-Disposition": "attachment; filename=predictions.csv"},
     )
+
+
+@app.route("/api/compare", methods=["POST"])
+def api_compare():
+    data = request.get_json(force=True, silent=True)
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list) or not data["items"]:
+        return jsonify({"error": "Request body must include a non-empty 'items' list."}), 400
+
+    parsed_rows = []
+    for idx, item in enumerate(data["items"]):
+        try:
+            parsed_rows.append(parse_house_features(item))
+        except ValidationError as exc:
+            return jsonify({"error": f"Item {idx}: {exc}"}), 400
+
+    prices = [compute_price(pred) for pred in model.predict(parsed_rows)]
+    summary = summarize_price_comparison(prices)
+    summary["prices"] = prices
+    return jsonify(summary)
 
 
 @app.errorhandler(404)
