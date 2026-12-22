@@ -105,3 +105,8 @@ def compute_living_to_total_ratio(
     if total <= 0:
         raise ValueError("Total area must be positive.")
     return round(float(gr_liv_area) / total, 4)
+
+
+def is_luxury_property(overall_qual: int, gr_liv_area: float) -> bool:
+    """Return True if the property meets luxury quality and size thresholds."""
+    return int(overall_qual) >= 8 and float(gr_liv_area) >= 2500.0
