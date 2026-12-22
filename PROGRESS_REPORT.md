@@ -55,4 +55,19 @@ Ran 39 tests in 0.008s — OK
 | 27 | DTI ratio check (`check_dti_ratio`) | `feat/batch-03-affordability-dti` | `060e115` | https://github.com/Gopi2870/House-price-Prediction/pull/27 | `50/50` passed |
 | 28 | JSON export (`predictions_to_json`) | `feat/batch-03-json-export` | `86348e7` | https://github.com/Gopi2870/House-price-Prediction/pull/28 | `51/51` passed |
 | 29 | API catalog & `GET /api/endpoints` | `feat/batch-03-api-docs-endpoint` | `cd5632e` | https://github.com/Gopi2870/House-price-Prediction/pull/29 | `52/52` passed |
-| 30 | Batch 03 progress report | `docs/batch-03-progress-report` | — | https://github.com/Gopi2870/House-price-Prediction/pull/30 | `52/52` passed |
+| 30 | Batch 03 progress report | `docs/batch-03-progress-report` | `1374537` | https://github.com/Gopi2870/House-price-Prediction/pull/30 | `52/52` passed |
+
+## Batch 04 Pull Requests (10 / 10)
+
+| # | Feature | Branch | Commit | PR URL | Test Result |
+|---|---------|--------|--------|--------|-------------|
+| 31 | Garage-to-living ratio (`compute_garage_to_living_ratio`) | `feat/batch-04-garage-ratio` | `511ed8a` | https://github.com/Gopi2870/House-price-Prediction/pull/31 | `53/53` passed |
+| 32 | Quality tier label (`describe_quality`) | `feat/batch-04-quality-label` | `0b943cd` | https://github.com/Gopi2870/House-price-Prediction/pull/32 | `54/54` passed |
+| 33 | `GET /api/currencies` & `format_converted_price` | `feat/batch-04-currency-endpoint` | `41528a0` | https://github.com/Gopi2870/House-price-Prediction/pull/33 | `55/55` passed |
+| 34 | History average price (`average_predicted_price`) | `feat/batch-04-history-stats` | `0f1f94f` | https://github.com/Gopi2870/House-price-Prediction/pull/34 | `56/56` passed |
+| 35 | Batch what-if scenarios (`simulate_scenarios`) | `feat/batch-04-what-if-batch` | `95ad473` | https://github.com/Gopi2870/House-price-Prediction/pull/35 | `57/57` passed |
+| 36 | Price ranking (`rank_houses_by_price`) | `feat/batch-04-comparison-ranking` | `3f2324a` | https://github.com/Gopi2870/House-price-Prediction/pull/36 | `58/58` passed |
+| 37 | Metrics reset (`RequestMetrics.reset`) | `feat/batch-04-metrics-reset` | `afef0b2` | https://github.com/Gopi2870/House-price-Prediction/pull/37 | `58/58` passed |
+| 38 | Config validation (`AppConfig.validate`) | `feat/batch-04-config-validation` | `9de000d` | https://github.com/Gopi2870/House-price-Prediction/pull/38 | `59/59` passed |
+| 39 | README API & test documentation | `feat/batch-04-readme-update` | `fbda657` | https://github.com/Gopi2870/House-price-Prediction/pull/39 | `59/59` passed |
+| 40 | Batch 04 progress report | `docs/batch-04-progress-report` | — | https://github.com/Gopi2870/House-price-Prediction/pull/40 | `59/59` passed |
