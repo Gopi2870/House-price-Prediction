@@ -48,3 +48,19 @@ def get_exchange_rate(currency: str) -> float:
 def convert_price_list(amounts_usd: List[float], currency: str = "USD") -> List[float]:
     """Convert a list of USD amounts into the requested currency."""
     return [convert_price(amount, currency) for amount in amounts_usd]
+
+
+CURRENCY_SYMBOLS: Dict[str, str] = {
+    "USD": "$",
+    "EUR": "€",
+    "GBP": "£",
+    "INR": "₹",
+}
+
+
+def get_currency_symbol(currency: str = "USD") -> str:
+    """Return the display symbol for a supported currency code."""
+    code = currency.strip().upper()
+    if code not in CURRENCY_SYMBOLS:
+        raise ValueError(f"Unsupported currency: {currency}")
+    return CURRENCY_SYMBOLS[code]

@@ -5,6 +5,7 @@ from currency import (
     convert_price_list,
     convert_to_usd,
     format_converted_price,
+    get_currency_symbol,
     get_exchange_rate,
     get_supported_currencies,
 )
@@ -37,6 +38,10 @@ class TestCurrency(unittest.TestCase):
 
     def test_convert_price_list(self):
         self.assertEqual(convert_price_list([100.0, 200.0], "EUR"), [92.0, 184.0])
+
+    def test_get_currency_symbol(self):
+        self.assertEqual(get_currency_symbol("usd"), "$")
+        self.assertEqual(get_currency_symbol("EUR"), "€")
 
 
 if __name__ == "__main__":
