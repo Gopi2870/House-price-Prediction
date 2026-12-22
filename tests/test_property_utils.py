@@ -2,6 +2,7 @@ import unittest
 
 from property_utils import (
     classify_era,
+    classify_garage_capacity,
     compute_basement_to_living_ratio,
     compute_garage_to_living_ratio,
     compute_property_age,
@@ -35,6 +36,12 @@ class TestPropertyUtils(unittest.TestCase):
         self.assertEqual(compute_basement_to_living_ratio(1000.0, 2000.0), 0.5)
         with self.assertRaises(ValueError):
             compute_basement_to_living_ratio(500.0, 0.0)
+
+    def test_classify_garage_capacity(self):
+        self.assertEqual(classify_garage_capacity(0), "No Garage")
+        self.assertEqual(classify_garage_capacity(1), "Single")
+        self.assertEqual(classify_garage_capacity(2), "Double")
+        self.assertEqual(classify_garage_capacity(4), "Multi-Car")
 
 
 if __name__ == "__main__":
