@@ -5,6 +5,7 @@ from validation import (
     get_feature_bounds,
     get_feature_names,
     get_feature_schema,
+    is_valid_house_payload,
     parse_house_batch,
     parse_house_features,
     sanitize_house_payload,
@@ -81,6 +82,10 @@ class TestParseHouseFeatures(unittest.TestCase):
         self.assertEqual(get_feature_bounds("OverallQual"), (1.0, 10.0))
         with self.assertRaises(ValidationError):
             get_feature_bounds("UnknownField")
+
+    def test_is_valid_house_payload(self):
+        self.assertTrue(is_valid_house_payload(self.valid_payload))
+        self.assertFalse(is_valid_house_payload({}))
 
 
 if __name__ == "__main__":
