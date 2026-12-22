@@ -64,3 +64,8 @@ def get_currency_symbol(currency: str = "USD") -> str:
     if code not in CURRENCY_SYMBOLS:
         raise ValueError(f"Unsupported currency: {currency}")
     return CURRENCY_SYMBOLS[code]
+
+
+def is_supported_currency(currency: str) -> bool:
+    """Return True if `currency` is a supported currency code."""
+    return isinstance(currency, str) and currency.strip().upper() in EXCHANGE_RATES

@@ -8,6 +8,7 @@ from currency import (
     get_currency_symbol,
     get_exchange_rate,
     get_supported_currencies,
+    is_supported_currency,
 )
 
 
@@ -42,6 +43,10 @@ class TestCurrency(unittest.TestCase):
     def test_get_currency_symbol(self):
         self.assertEqual(get_currency_symbol("usd"), "$")
         self.assertEqual(get_currency_symbol("EUR"), "€")
+
+    def test_is_supported_currency(self):
+        self.assertTrue(is_supported_currency("inr"))
+        self.assertFalse(is_supported_currency("XYZ"))
 
 
 if __name__ == "__main__":
