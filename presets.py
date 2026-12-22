@@ -53,3 +53,12 @@ def get_preset_by_id(preset_id: str) -> Optional[Dict[str, Any]]:
         if item["id"] == preset_id:
             return dict(item, features=dict(item["features"]))
     return None
+
+
+def filter_presets_by_min_quality(min_qual: int) -> List[Dict[str, Any]]:
+    """Return presets whose OverallQual is at least `min_qual`."""
+    return [
+        dict(item, features=dict(item["features"]))
+        for item in PRESETS
+        if item["features"]["OverallQual"] >= int(min_qual)
+    ]
