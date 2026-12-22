@@ -1,0 +1,47 @@
+"""Standard house configuration presets for quick predictions."""
+
+from typing import Any, Dict, List
+
+PRESETS: List[Dict[str, Any]] = [
+    {
+        "id": "starter",
+        "name": "Starter",
+        "features": {
+            "OverallQual": 5,
+            "GrLivArea": 1100,
+            "GarageCars": 1,
+            "GarageArea": 280,
+            "TotalBsmtSF": 600,
+            "YearBuilt": 1975,
+        },
+    },
+    {
+        "id": "family",
+        "name": "Family",
+        "features": {
+            "OverallQual": 7,
+            "GrLivArea": 2100,
+            "GarageCars": 2,
+            "GarageArea": 520,
+            "TotalBsmtSF": 1050,
+            "YearBuilt": 2005,
+        },
+    },
+    {
+        "id": "luxury",
+        "name": "Luxury Villa",
+        "features": {
+            "OverallQual": 9,
+            "GrLivArea": 3800,
+            "GarageCars": 3,
+            "GarageArea": 880,
+            "TotalBsmtSF": 1800,
+            "YearBuilt": 2020,
+        },
+    },
+]
+
+
+def get_presets() -> List[Dict[str, Any]]:
+    """Return a copy of the available house presets."""
+    return [dict(item, features=dict(item["features"])) for item in PRESETS]

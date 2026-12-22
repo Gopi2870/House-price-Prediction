@@ -1,0 +1,25 @@
+import unittest
+
+from presets import get_presets
+from validation import parse_house_features
+
+
+class TestPresets(unittest.TestCase):
+    def test_get_presets_returns_three_valid_presets(self):
+        presets = get_presets()
+        self.assertEqual(len(presets), 3)
+        ids = [p["id"] for p in presets]
+        self.assertEqual(ids, ["starter", "family", "luxury"])
+        for preset in presets:
+            parsed = parse_house_features(preset["features"])
+            self.assertEqual(len(parsed), 6)
+
+    def test_get_presets_returns_defensive_copy(self):
+        presets = get_presets()
+        presets[0]["features"]["OverallQual"] = 99
+        fresh = get_presets()
+        self.assertEqual(fresh[0]["features"]["OverallQual"], 5)
+
+
+if __name__ == "__main__":
+    unittest.main()

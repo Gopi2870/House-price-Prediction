@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, jsonify
 import pickle
 import numpy as np
 
+from presets import get_presets
 from validation import ValidationError, get_feature_schema, parse_house_features
 
 app = Flask(__name__)
@@ -27,6 +28,11 @@ def api_model_info():
         "model_type": type(model).__name__,
         "features": get_feature_schema(),
     })
+
+
+@app.route("/api/presets", methods=["GET"])
+def api_presets():
+    return jsonify({"presets": get_presets()})
 
 
 @app.route("/predict", methods=["POST"])
