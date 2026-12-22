@@ -46,3 +46,8 @@ def midpoint_price(low: float, high: float) -> float:
 def round_to_nearest_thousand(price: float) -> float:
     """Round a price estimate to the nearest thousand."""
     return round(float(price), -3)
+
+
+def clamp_price(price: float, min_price: float = 0.0) -> float:
+    """Ensure a predicted price is not below `min_price`."""
+    return max(float(min_price), float(price))
