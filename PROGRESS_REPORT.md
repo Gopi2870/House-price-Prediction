@@ -40,4 +40,19 @@ Ran 39 tests in 0.008s — OK
 | 17 | Preset lookup & `GET /api/presets/<id>` | `feat/batch-02-preset-lookup` | `74c99c2` | https://github.com/Gopi2870/House-price-Prediction/pull/17 | `36/36` passed |
 | 18 | CSV import parser (`parse_csv_houses`) | `feat/batch-02-csv-import-parser` | `ca9dd6f` | https://github.com/Gopi2870/House-price-Prediction/pull/18 | `37/37` passed |
 | 19 | Environment configuration (`AppConfig`) | `feat/batch-02-app-config` | `ba100a0` | https://github.com/Gopi2870/House-price-Prediction/pull/19 | `39/39` passed |
-| 20 | Batch 02 progress report | `docs/batch-02-progress-report` | — | https://github.com/Gopi2870/House-price-Prediction/pull/20 | `39/39` passed |
+| 20 | Batch 02 progress report | `docs/batch-02-progress-report` | `c68763c` | https://github.com/Gopi2870/House-price-Prediction/pull/20 | `39/39` passed |
+
+## Batch 03 Pull Requests (10 / 10)
+
+| # | Feature | Branch | Commit | PR URL | Test Result |
+|---|---------|--------|--------|--------|-------------|
+| 21 | Currency converter (`convert_price`) | `feat/batch-03-currency-converter` | `dfaa6f1` | https://github.com/Gopi2870/House-price-Prediction/pull/21 | `42/42` passed |
+| 22 | Prediction history & `GET /api/history` | `feat/batch-03-history-store` | `030749e` | https://github.com/Gopi2870/House-price-Prediction/pull/22 | `44/44` passed |
+| 23 | Property age & era classification | `feat/batch-03-property-age` | `b9333e0` | https://github.com/Gopi2870/House-price-Prediction/pull/23 | `46/46` passed |
+| 24 | Price per sq ft (`compute_price_per_sqft`) | `feat/batch-03-price-per-sqft` | `6af9301` | https://github.com/Gopi2870/House-price-Prediction/pull/24 | `47/47` passed |
+| 25 | Batch validation (`parse_house_batch`) | `feat/batch-03-validation-batch-helper` | `a15773e` | https://github.com/Gopi2870/House-price-Prediction/pull/25 | `48/48` passed |
+| 26 | Preset quality filtering | `feat/batch-03-preset-filtering` | `f5f6848` | https://github.com/Gopi2870/House-price-Prediction/pull/26 | `49/49` passed |
+| 27 | DTI ratio check (`check_dti_ratio`) | `feat/batch-03-affordability-dti` | `060e115` | https://github.com/Gopi2870/House-price-Prediction/pull/27 | `50/50` passed |
+| 28 | JSON export (`predictions_to_json`) | `feat/batch-03-json-export` | `86348e7` | https://github.com/Gopi2870/House-price-Prediction/pull/28 | `51/51` passed |
+| 29 | API catalog & `GET /api/endpoints` | `feat/batch-03-api-docs-endpoint` | `cd5632e` | https://github.com/Gopi2870/House-price-Prediction/pull/29 | `52/52` passed |
+| 30 | Batch 03 progress report | `docs/batch-03-progress-report` | — | https://github.com/Gopi2870/House-price-Prediction/pull/30 | `52/52` passed |
