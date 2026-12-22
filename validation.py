@@ -82,3 +82,12 @@ def get_feature_bounds(feature_name: str) -> Tuple[float, float]:
         if name == feature_name:
             return (min_val, max_val)
     raise ValidationError(f"Unknown feature: {feature_name}")
+
+
+def is_valid_house_payload(payload: Any) -> bool:
+    """Return True if `payload` passes parse_house_features without raising."""
+    try:
+        parse_house_features(payload)
+        return True
+    except ValidationError:
+        return False
