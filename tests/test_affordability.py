@@ -1,6 +1,10 @@
 import unittest
 
-from affordability import check_dti_ratio, estimate_monthly_mortgage
+from affordability import (
+    check_dti_ratio,
+    compute_down_payment,
+    estimate_monthly_mortgage,
+)
 
 
 class TestAffordability(unittest.TestCase):
@@ -23,6 +27,11 @@ class TestAffordability(unittest.TestCase):
             {"dti_ratio": 0.3, "affordable": True},
         )
         self.assertFalse(check_dti_ratio(2500.0, 5000.0)["affordable"])
+
+    def test_compute_down_payment(self):
+        self.assertEqual(compute_down_payment(500000.0, 0.20), 100000.0)
+        with self.assertRaises(ValueError):
+            compute_down_payment(0.0)
 
 
 if __name__ == "__main__":

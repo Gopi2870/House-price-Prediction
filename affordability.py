@@ -46,3 +46,12 @@ def check_dti_ratio(
         "dti_ratio": round(dti, 4),
         "affordable": dti <= float(max_dti),
     }
+
+
+def compute_down_payment(price: float, down_payment_pct: float = 0.20) -> float:
+    """Compute the required down payment amount."""
+    if price <= 0:
+        raise ValueError("price must be positive.")
+    if not (0.0 <= down_payment_pct < 1.0):
+        raise ValueError("down_payment_pct must be in [0, 1).")
+    return round(float(price) * float(down_payment_pct), 2)
