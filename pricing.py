@@ -51,3 +51,10 @@ def round_to_nearest_thousand(price: float) -> float:
 def clamp_price(price: float, min_price: float = 0.0) -> float:
     """Ensure a predicted price is not below `min_price`."""
     return max(float(min_price), float(price))
+
+
+def percentage_difference(price_a: float, price_b: float) -> float:
+    """Return percentage difference between price_b and price_a relative to price_a."""
+    if float(price_a) == 0.0:
+        raise ValueError("price_a must be non-zero.")
+    return round(((float(price_b) - float(price_a)) / float(price_a)) * 100.0, 2)

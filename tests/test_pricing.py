@@ -9,6 +9,7 @@ from pricing import (
     estimate_price_range,
     format_price_text,
     midpoint_price,
+    percentage_difference,
     round_to_nearest_thousand,
 )
 
@@ -54,6 +55,11 @@ class TestPricing(unittest.TestCase):
     def test_clamp_price(self):
         self.assertEqual(clamp_price(-500.0, min_price=0.0), 0.0)
         self.assertEqual(clamp_price(1500.0, min_price=0.0), 1500.0)
+
+    def test_percentage_difference(self):
+        self.assertEqual(percentage_difference(100.0, 125.0), 25.0)
+        with self.assertRaises(ValueError):
+            percentage_difference(0.0, 100.0)
 
 
 if __name__ == "__main__":
