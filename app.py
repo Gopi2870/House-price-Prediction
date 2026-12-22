@@ -1,0 +1,85 @@
+from flask import Flask, render_template, request, jsonify
+import pickle
+import numpy as np
+
+from validation import ValidationError, parse_house_features
+
+app = Flask(__name__)
+
+# Load the trained model
+with open("house_price_model.pkl", "rb") as f:
+    model = pickle.load(f)
+
+
+@app.route("/")
+def home():
+    return render_template("index.html")
+
+
+@app.route("/health", methods=["GET"])
+def health():
+    return jsonify({"status": "ok", "model_loaded": model is not None})
+
+
+@app.route("/predict", methods=["POST"])
+def predict():
+    try:
+        features = [parse_house_features(request.form)]
+    except ValidationError as exc:
+        return render_template("index.html", prediction_text=f"Invalid input: {exc}"), 400
+
+    prediction = model.predict(features)
+
+    return render_template(
+        "index.html",
+        prediction_text=f"Estimated House Price {prediction[0]*80:,.2f}"
+    )
+
+
+@app.route("/api/predict", methods=["POST"])
+def api_predict():
+    data = request.get_json(force=True, silent=True)
+    try:
+        features = [parse_house_features(data)]
+    except ValidationError as exc:
+        return jsonify({"error": str(exc)}), 400
+
+    prediction = model.predict(features)
+    price = float(prediction[0] * 80)
+    return jsonify({
+        "price": price,
+        "prediction_text": f"Estimated House Price {price:,.2f}"
+    })
+
+
+@app.route("/api/predict/batch", methods=["POST"])
+def api_predict_batch():
+    data = request.get_json(force=True, silent=True)
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list):
+        return jsonify({"error": "Request body must be a JSON object with an 'items' list."}), 400
+
+    items = data["items"]
+    if not items:
+        return jsonify({"error": "'items' list must not be empty."}), 400
+
+    parsed_rows = []
+    for idx, item in enumerate(items):
+        try:
+            parsed_rows.append(parse_house_features(item))
+        except ValidationError as exc:
+            return jsonify({"error": f"Item {idx}: {exc}"}), 400
+
+    predictions = model.predict(parsed_rows)
+    results = []
+    for pred in predictions:
+        price = float(pred * 80)
+        results.append({
+            "price": price,
+            "prediction_text": f"Estimated House Price {price:,.2f}"
+        })
+
+    return jsonify({"predictions": results})
+
+
+if __name__ == "__main__":
+    app.run(debug=True)

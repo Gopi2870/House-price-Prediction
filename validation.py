@@ -1,0 +1,38 @@
+"""Input validation helpers for house price prediction features."""
+
+from typing import Any, Dict, List, Tuple
+
+FEATURE_SPECS: List[Tuple[str, float, float]] = [
+    ("OverallQual", 1.0, 10.0),
+    ("GrLivArea", 400.0, 10000.0),
+    ("GarageCars", 0.0, 6.0),
+    ("GarageArea", 0.0, 2500.0),
+    ("TotalBsmtSF", 0.0, 6000.0),
+    ("YearBuilt", 1850.0, 2030.0),
+]
+
+
+class ValidationError(ValueError):
+    """Raised when house feature input is missing, non-numeric, or out of range."""
+
+
+def parse_house_features(payload: Dict[str, Any]) -> List[float]:
+    """Validate and extract the 6 ordered house features from a dict-like payload."""
+    if not isinstance(payload, dict):
+        raise ValidationError("Request payload must be a JSON object.")
+
+    values: List[float] = []
+    for name, min_val, max_val in FEATURE_SPECS:
+        if name not in payload or payload[name] in (None, ""):
+            raise ValidationError(f"Missing required field: {name}")
+        try:
+            val = float(payload[name])
+        except (TypeError, ValueError) as exc:
+            raise ValidationError(f"Field '{name}' must be a number.") from exc
+        if val < min_val or val > max_val:
+            raise ValidationError(
+                f"Field '{name}' must be between {min_val:g} and {max_val:g}."
+            )
+        values.append(val)
+
+    return values
