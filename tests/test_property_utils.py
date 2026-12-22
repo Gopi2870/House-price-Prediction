@@ -8,6 +8,7 @@ from property_utils import (
     compute_garage_to_living_ratio,
     compute_property_age,
     describe_quality,
+    summarize_property,
 )
 
 
@@ -48,6 +49,18 @@ class TestPropertyUtils(unittest.TestCase):
         self.assertEqual(classify_living_area(900), "Compact")
         self.assertEqual(classify_living_area(1800), "Standard")
         self.assertEqual(classify_living_area(3000), "Spacious")
+
+    def test_summarize_property(self):
+        summary = summarize_property({
+            "YearBuilt": 2010,
+            "OverallQual": 8,
+            "GrLivArea": 2100,
+            "GarageCars": 2,
+        })
+        self.assertEqual(summary["era"], "Contemporary")
+        self.assertEqual(summary["quality_tier"], "Above Average")
+        self.assertEqual(summary["size_tier"], "Standard")
+        self.assertEqual(summary["garage_tier"], "Double")
 
 
 if __name__ == "__main__":
