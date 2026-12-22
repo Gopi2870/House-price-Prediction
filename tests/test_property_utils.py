@@ -9,6 +9,7 @@ from property_utils import (
     compute_property_age,
     compute_total_area,
     describe_quality,
+    has_basement,
     summarize_property,
 )
 
@@ -65,6 +66,10 @@ class TestPropertyUtils(unittest.TestCase):
 
     def test_compute_total_area(self):
         self.assertEqual(compute_total_area(1800, 900, 500), 3200.0)
+
+    def test_has_basement(self):
+        self.assertTrue(has_basement(900))
+        self.assertFalse(has_basement(0))
 
 
 if __name__ == "__main__":
