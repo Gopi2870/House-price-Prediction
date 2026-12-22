@@ -2,6 +2,7 @@
 
 import csv
 import io
+import json
 from typing import Any, Dict, List
 
 from validation import FEATURE_SPECS, parse_house_features
@@ -35,3 +36,12 @@ def parse_csv_houses(csv_text: str) -> List[Dict[str, float]]:
     if not rows:
         raise ValueError("CSV contains no data rows.")
     return rows
+
+
+def predictions_to_json(items: List[Dict[str, Any]], prices: List[float]) -> str:
+    """Serialize house feature dicts and predicted prices to a JSON string."""
+    records = [
+        {"features": dict(item), "estimated_price": round(float(price), 2)}
+        for item, price in zip(items, prices)
+    ]
+    return json.dumps({"predictions": records}, indent=2)
