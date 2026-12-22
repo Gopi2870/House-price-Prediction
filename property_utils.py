@@ -110,3 +110,11 @@ def compute_living_to_total_ratio(
 def is_luxury_property(overall_qual: int, gr_liv_area: float) -> bool:
     """Return True if the property meets luxury quality and size thresholds."""
     return int(overall_qual) >= 8 and float(gr_liv_area) >= 2500.0
+
+
+def compute_property_score(features: dict) -> float:
+    """Compute a normalized 0-100 composite score from quality, area, and garage."""
+    qual_score = (float(features["OverallQual"]) / 10.0) * 50.0
+    area_score = min(1.0, float(features["GrLivArea"]) / 4000.0) * 35.0
+    garage_score = min(1.0, float(features["GarageCars"]) / 3.0) * 15.0
+    return round(qual_score + area_score + garage_score, 2)
