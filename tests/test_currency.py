@@ -2,6 +2,7 @@ import unittest
 
 from currency import (
     convert_price,
+    convert_price_list,
     convert_to_usd,
     format_converted_price,
     get_exchange_rate,
@@ -33,6 +34,9 @@ class TestCurrency(unittest.TestCase):
         self.assertEqual(get_exchange_rate("usd"), 1.0)
         with self.assertRaises(ValueError):
             get_exchange_rate("XYZ")
+
+    def test_convert_price_list(self):
+        self.assertEqual(convert_price_list([100.0, 200.0], "EUR"), [92.0, 184.0])
 
 
 if __name__ == "__main__":
