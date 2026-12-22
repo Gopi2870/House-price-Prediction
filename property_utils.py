@@ -80,3 +80,8 @@ def summarize_property(features: dict) -> dict:
 def compute_total_area(gr_liv_area: float, total_bsmt_sf: float, garage_area: float) -> float:
     """Return combined living, basement, and garage square footage."""
     return round(float(gr_liv_area) + float(total_bsmt_sf) + float(garage_area), 2)
+
+
+def has_basement(total_bsmt_sf: float) -> bool:
+    """Return True if the property has a non-zero basement area."""
+    return float(total_bsmt_sf) > 0.0
