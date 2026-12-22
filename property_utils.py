@@ -64,3 +64,14 @@ def classify_living_area(gr_liv_area: float) -> str:
     if area < 2400:
         return "Standard"
     return "Spacious"
+
+
+def summarize_property(features: dict) -> dict:
+    """Return a high-level summary of property attributes."""
+    return {
+        "era": classify_era(features["YearBuilt"]),
+        "age_years": compute_property_age(features["YearBuilt"]),
+        "quality_tier": describe_quality(features["OverallQual"]),
+        "size_tier": classify_living_area(features["GrLivArea"]),
+        "garage_tier": classify_garage_capacity(features["GarageCars"]),
+    }
