@@ -1,6 +1,11 @@
 import unittest
 
-from pricing import DEFAULT_PRICE_MULTIPLIER, compute_price, format_price_text
+from pricing import (
+    DEFAULT_PRICE_MULTIPLIER,
+    compute_price,
+    estimate_price_range,
+    format_price_text,
+)
 
 
 class TestPricing(unittest.TestCase):
@@ -15,6 +20,16 @@ class TestPricing(unittest.TestCase):
             format_price_text(1234567.8),
             "Estimated House Price 1,234,567.80",
         )
+
+    def test_estimate_price_range_default_margin(self):
+        self.assertEqual(
+            estimate_price_range(1000.0),
+            {"low": 900.0, "high": 1100.0},
+        )
+
+    def test_estimate_price_range_invalid_margin_raises(self):
+        with self.assertRaises(ValueError):
+            estimate_price_range(1000.0, margin_pct=1.2)
 
 
 if __name__ == "__main__":

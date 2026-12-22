@@ -11,3 +11,14 @@ def compute_price(raw_prediction: float, multiplier: float = DEFAULT_PRICE_MULTI
 def format_price_text(price: float) -> str:
     """Format a numeric house price for UI and API responses."""
     return f"Estimated House Price {float(price):,.2f}"
+
+
+def estimate_price_range(price: float, margin_pct: float = 0.10) -> dict:
+    """Return low and high price bounds around an estimated price."""
+    if margin_pct < 0 or margin_pct >= 1:
+        raise ValueError("margin_pct must be between 0 and 1.")
+    numeric_price = float(price)
+    return {
+        "low": round(numeric_price * (1.0 - margin_pct), 2),
+        "high": round(numeric_price * (1.0 + margin_pct), 2),
+    }
