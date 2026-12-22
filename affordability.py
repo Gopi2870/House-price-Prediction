@@ -68,3 +68,9 @@ def compute_loan_amount(price: float, down_payment_pct: float = 0.20) -> float:
     """Compute loan principal after subtracting the down payment."""
     down = compute_down_payment(price, down_payment_pct)
     return round(float(price) - down, 2)
+
+
+def compute_total_interest(monthly_payment: float, years: int, principal: float) -> float:
+    """Compute total interest paid over the life of the loan."""
+    total_paid = float(monthly_payment) * int(years) * 12
+    return round(max(0.0, total_paid - float(principal)), 2)
