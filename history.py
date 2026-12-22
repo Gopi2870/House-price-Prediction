@@ -41,3 +41,8 @@ class PredictionHistory:
     def latest(self) -> Optional[Dict[str, Any]]:
         """Return the most recent prediction record, or None if empty."""
         return dict(self._items[0]) if self._items else None
+
+    def filter_above_price(self, min_price: float) -> List[Dict[str, Any]]:
+        """Return prediction records with price >= min_price."""
+        threshold = float(min_price)
+        return [dict(item) for item in self._items if item["price"] >= threshold]

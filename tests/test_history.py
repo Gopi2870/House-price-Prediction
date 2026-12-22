@@ -36,6 +36,7 @@ class TestPredictionHistory(unittest.TestCase):
         self.assertEqual(hist.price_bounds(), {"min": 120.0, "max": 340.0})
         self.assertEqual(hist.count(), 2)
         self.assertEqual(hist.latest()["price"], 340.0)
+        self.assertEqual(len(hist.filter_above_price(200.0)), 1)
 
 
 if __name__ == "__main__":
