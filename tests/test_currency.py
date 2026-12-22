@@ -4,6 +4,7 @@ from currency import (
     convert_price,
     convert_to_usd,
     format_converted_price,
+    get_exchange_rate,
     get_supported_currencies,
 )
 
@@ -27,6 +28,11 @@ class TestCurrency(unittest.TestCase):
         self.assertEqual(convert_to_usd(920.0, "EUR"), 1000.0)
         with self.assertRaises(ValueError):
             convert_to_usd(100.0, "XYZ")
+
+    def test_get_exchange_rate(self):
+        self.assertEqual(get_exchange_rate("usd"), 1.0)
+        with self.assertRaises(ValueError):
+            get_exchange_rate("XYZ")
 
 
 if __name__ == "__main__":
