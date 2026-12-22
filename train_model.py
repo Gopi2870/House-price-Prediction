@@ -3,24 +3,25 @@ import pickle
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
 
+from training_config import (
+    DEFAULT_RANDOM_STATE,
+    DEFAULT_TEST_SIZE,
+    TARGET_COLUMN,
+    TRAINING_FEATURES,
+    validate_training_config,
+)
+
 df = pd.read_csv("AmesHousing.csv")
 
-features = [
-    "Overall Qual",
-    "Gr Liv Area",
-    "Garage Cars",
-    "Garage Area",
-    "Total Bsmt SF",
-    "Year Built"
-]
+validate_training_config(DEFAULT_TEST_SIZE, DEFAULT_RANDOM_STATE)
 
-X = df[features]
-y = df["SalePrice"]
+X = df[TRAINING_FEATURES]
+y = df[TARGET_COLUMN]
 
 X = X.fillna(0)
 
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
+    X, y, test_size=DEFAULT_TEST_SIZE, random_state=DEFAULT_RANDOM_STATE
 )
 
 model = LinearRegression()
