@@ -1,6 +1,7 @@
 import unittest
 
 from comparison import (
+    bottom_n_houses,
     median_price,
     price_spread,
     rank_houses_by_price,
@@ -41,6 +42,10 @@ class TestComparison(unittest.TestCase):
     def test_top_n_houses(self):
         top = top_n_houses([{"id": "a"}, {"id": "b"}, {"id": "c"}], [100.0, 300.0, 200.0], n=2)
         self.assertEqual([r["features"]["id"] for r in top], ["b", "c"])
+
+    def test_bottom_n_houses(self):
+        bottom = bottom_n_houses([{"id": "a"}, {"id": "b"}, {"id": "c"}], [100.0, 300.0, 200.0], n=2)
+        self.assertEqual([r["features"]["id"] for r in bottom], ["a", "c"])
 
 
 if __name__ == "__main__":
