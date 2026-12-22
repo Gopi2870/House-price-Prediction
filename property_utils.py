@@ -85,3 +85,8 @@ def compute_total_area(gr_liv_area: float, total_bsmt_sf: float, garage_area: fl
 def has_basement(total_bsmt_sf: float) -> bool:
     """Return True if the property has a non-zero basement area."""
     return float(total_bsmt_sf) > 0.0
+
+
+def is_modern_build(year_built: int, cutoff: int = 2000) -> bool:
+    """Return True if the property was built on or after `cutoff`."""
+    return int(year_built) >= int(cutoff)
