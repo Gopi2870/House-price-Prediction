@@ -1,6 +1,11 @@
 import unittest
 
-from validation import ValidationError, get_feature_schema, parse_house_features
+from validation import (
+    ValidationError,
+    get_feature_schema,
+    parse_house_features,
+    sanitize_house_payload,
+)
 
 
 class TestParseHouseFeatures(unittest.TestCase):
@@ -49,6 +54,13 @@ class TestParseHouseFeatures(unittest.TestCase):
         self.assertEqual(schema[0]["name"], "OverallQual")
         self.assertEqual(schema[0]["min"], 1.0)
         self.assertEqual(schema[0]["max"], 10.0)
+
+    def test_sanitize_house_payload_strips_whitespace(self):
+        raw = {" OverallQual ": " 7 ", "GrLivArea": "1800"}
+        self.assertEqual(
+            sanitize_house_payload(raw),
+            {"OverallQual": "7", "GrLivArea": "1800"},
+        )
 
 
 if __name__ == "__main__":
