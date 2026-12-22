@@ -56,3 +56,16 @@ def sanitize_house_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
         clean_val = val.strip() if isinstance(val, str) else val
         cleaned[clean_key] = clean_val
     return cleaned
+
+
+def parse_house_batch(items: Any) -> List[List[float]]:
+    """Validate a non-empty list of house feature dicts."""
+    if not isinstance(items, list) or not items:
+        raise ValidationError("items must be a non-empty list.")
+    parsed: List[List[float]] = []
+    for idx, item in enumerate(items):
+        try:
+            parsed.append(parse_house_features(item))
+        except ValidationError as exc:
+            raise ValidationError(f"Item {idx}: {exc}") from exc
+    return parsed
