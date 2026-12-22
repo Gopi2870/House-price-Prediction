@@ -1,7 +1,7 @@
 """In-memory ring buffer for recent house price predictions."""
 
 from collections import deque
-from typing import Any, Deque, Dict, List
+from typing import Any, Deque, Dict, List, Optional
 
 
 class PredictionHistory:
@@ -37,3 +37,7 @@ class PredictionHistory:
     def count(self) -> int:
         """Return the number of stored prediction records."""
         return len(self._items)
+
+    def latest(self) -> Optional[Dict[str, Any]]:
+        """Return the most recent prediction record, or None if empty."""
+        return dict(self._items[0]) if self._items else None
