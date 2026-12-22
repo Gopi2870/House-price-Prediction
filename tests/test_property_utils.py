@@ -4,6 +4,7 @@ from property_utils import (
     classify_era,
     compute_garage_to_living_ratio,
     compute_property_age,
+    describe_quality,
 )
 
 
@@ -22,6 +23,12 @@ class TestPropertyUtils(unittest.TestCase):
         self.assertEqual(compute_garage_to_living_ratio(500.0, 2000.0), 0.25)
         with self.assertRaises(ValueError):
             compute_garage_to_living_ratio(500.0, 0.0)
+
+    def test_describe_quality(self):
+        self.assertEqual(describe_quality(2), "Basic")
+        self.assertEqual(describe_quality(5), "Average")
+        self.assertEqual(describe_quality(7), "Above Average")
+        self.assertEqual(describe_quality(10), "Luxury")
 
 
 if __name__ == "__main__":

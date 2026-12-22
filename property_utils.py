@@ -23,3 +23,15 @@ def compute_garage_to_living_ratio(garage_area: float, living_area: float) -> fl
     if living_area <= 0:
         raise ValueError("living_area must be positive.")
     return round(float(garage_area) / float(living_area), 4)
+
+
+def describe_quality(overall_qual: int) -> str:
+    """Map numeric OverallQual (1-10) to a human-readable tier."""
+    qual = int(overall_qual)
+    if qual <= 3:
+        return "Basic"
+    if qual <= 6:
+        return "Average"
+    if qual <= 8:
+        return "Above Average"
+    return "Luxury"
