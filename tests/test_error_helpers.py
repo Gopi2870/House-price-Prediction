@@ -1,6 +1,6 @@
 import unittest
 
-from error_helpers import build_error_payload, is_api_request
+from error_helpers import build_error_payload, is_api_request, is_client_error
 
 
 class TestErrorHelpers(unittest.TestCase):
@@ -15,6 +15,11 @@ class TestErrorHelpers(unittest.TestCase):
     def test_build_error_payload_structure(self):
         payload = build_error_payload("Not found", 404)
         self.assertEqual(payload, {"error": "Not found", "status": 404})
+
+    def test_is_client_error(self):
+        self.assertTrue(is_client_error(400))
+        self.assertTrue(is_client_error(404))
+        self.assertFalse(is_client_error(500))
 
 
 if __name__ == "__main__":

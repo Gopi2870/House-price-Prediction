@@ -11,3 +11,8 @@ def is_api_request(path: str) -> bool:
 def build_error_payload(message: str, status_code: int) -> Dict[str, Any]:
     """Build a consistent JSON error payload."""
     return {"error": message, "status": int(status_code)}
+
+
+def is_client_error(status_code: int) -> bool:
+    """Return True if status_code is in the 4xx client error range."""
+    return 400 <= int(status_code) < 500
