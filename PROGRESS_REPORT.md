@@ -85,4 +85,19 @@ Ran 39 tests in 0.008s — OK
 | 47 | Feature names list (`get_feature_names`) | `feat/batch-05-validation-summary` | `79a0454` | https://github.com/Gopi2870/House-price-Prediction/pull/47 | `66/66` passed |
 | 48 | Preset IDs list (`list_preset_ids`) | `feat/batch-05-presets-names` | `bb02a2c` | https://github.com/Gopi2870/House-price-Prediction/pull/48 | `67/67` passed |
 | 49 | Client error check (`is_client_error`) | `feat/batch-05-error-helpers-status` | `af95445` | https://github.com/Gopi2870/House-price-Prediction/pull/49 | `68/68` passed |
-| 50 | Batch 05 progress report | `docs/batch-05-progress-report` | — | https://github.com/Gopi2870/House-price-Prediction/pull/50 | `68/68` passed |
+| 50 | Batch 05 progress report | `docs/batch-05-progress-report` | `fd05ea2` | https://github.com/Gopi2870/House-price-Prediction/pull/50 | `68/68` passed |
+
+## Batch 06 Pull Requests (10 / 10)
+
+| # | Feature | Branch | Commit | PR URL | Test Result |
+|---|---------|--------|--------|--------|-------------|
+| 51 | Living area tier (`classify_living_area`) | `feat/batch-06-living-area-tier` | `9aac497` | https://github.com/Gopi2870/House-price-Prediction/pull/51 | `69/69` passed |
+| 52 | Property summary (`summarize_property`) | `feat/batch-06-property-summary` | `60213e5` | https://github.com/Gopi2870/House-price-Prediction/pull/52 | `70/70` passed |
+| 53 | Exchange rate lookup (`get_exchange_rate`) | `feat/batch-06-currency-rates` | `ad9b79c` | https://github.com/Gopi2870/House-price-Prediction/pull/53 | `71/71` passed |
+| 54 | History count (`PredictionHistory.count`) | `feat/batch-06-history-count` | `4b5ab33` | https://github.com/Gopi2870/House-price-Prediction/pull/54 | `71/71` passed |
+| 55 | Annual mortgage (`compute_annual_mortgage`) | `feat/batch-06-affordability-annual` | `645f4d4` | https://github.com/Gopi2870/House-price-Prediction/pull/55 | `72/72` passed |
+| 56 | Price midpoint (`midpoint_price`) | `feat/batch-06-pricing-midpoint` | `37eb948` | https://github.com/Gopi2870/House-price-Prediction/pull/56 | `73/73` passed |
+| 57 | Price spread (`price_spread`) | `feat/batch-06-comparison-spread` | `2af4022` | https://github.com/Gopi2870/House-price-Prediction/pull/57 | `74/74` passed |
+| 58 | What-if field reset (`reset_field`) | `feat/batch-06-what-if-reset` | `e775112` | https://github.com/Gopi2870/House-price-Prediction/pull/58 | `75/75` passed |
+| 59 | API catalog filter (`get_endpoints_by_method`) | `feat/batch-06-api-catalog-filter` | `63ba91d` | https://github.com/Gopi2870/House-price-Prediction/pull/59 | `76/76` passed |
+| 60 | Batch 06 progress report | `docs/batch-06-progress-report` | — | https://github.com/Gopi2870/House-price-Prediction/pull/60 | `76/76` passed |
