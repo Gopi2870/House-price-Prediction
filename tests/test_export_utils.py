@@ -1,6 +1,6 @@
 import unittest
 
-from export_utils import predictions_to_csv
+from export_utils import parse_csv_houses, predictions_to_csv
 
 
 class TestExportUtils(unittest.TestCase):
@@ -23,6 +23,16 @@ class TestExportUtils(unittest.TestCase):
             "OverallQual,GrLivArea,GarageCars,GarageArea,TotalBsmtSF,YearBuilt,EstimatedPrice",
         )
         self.assertEqual(lines[1], "7,1800,2,500,900,2005,16000000.00")
+
+    def test_parse_csv_houses_parses_valid_rows(self):
+        csv_text = (
+            "OverallQual,GrLivArea,GarageCars,GarageArea,TotalBsmtSF,YearBuilt\n"
+            "7,1800,2,500,900,2005\n"
+        )
+        rows = parse_csv_houses(csv_text)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["OverallQual"], 7.0)
+        self.assertEqual(rows[0]["GrLivArea"], 1800.0)
 
 
 if __name__ == "__main__":
